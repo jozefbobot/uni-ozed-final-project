@@ -113,8 +113,8 @@ export function ExamPage({ active, folders, configured }: {
         <a className="button secondary" href="#/">Otvoriť študovňu</a>
       </div>}
       {!!materials?.length && <form className="exam-setup" onSubmit={start}>
-        <fieldset className="exam-panel panel" disabled={busy}>
-          <legend>Podklady na skúšku</legend>
+        <fieldset className="exam-panel panel" aria-labelledby="exam-materials-title" disabled={busy}>
+          <h2 id="exam-materials-title">Podklady na skúšku</h2>
           {folders.map((folder) => {
             const items = materials.filter((item) => item.folderId === folder.id);
             return items.length > 0 && <div className="exam-material-group" key={folder.id}>
@@ -129,8 +129,8 @@ export function ExamPage({ active, folders, configured }: {
           })}
           {!configured && <p className="muted small-text">V ukážkovom režime sú dostupné otázky s hodnotením bez API kľúča.</p>}
         </fieldset>
-        <fieldset className="exam-panel panel" disabled={busy}>
-          <legend>Nastavenia</legend>
+        <fieldset className="exam-panel panel" aria-labelledby="exam-settings-title" disabled={busy}>
+          <h2 id="exam-settings-title">Nastavenia</h2>
           <label className="field">Počet otázok
             <input type="number" step={1} min={Math.max(1, selected.length)} max={available || undefined}
               value={requested} onChange={(event) => setCount(event.target.value)} disabled={available === 0} required

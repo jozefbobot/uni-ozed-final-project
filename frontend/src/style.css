@@ -396,8 +396,7 @@ input[readonly] { background: #f4f4f9 !important; color: #777e90 !important; }
 .exam-page:not([hidden]), .exam-results { display: grid; gap: 19px; }
 .exam-setup, .exam-taking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .55fr); gap: 16px; align-items: start; }
 .exam-panel { min-width: 0; margin: 0; padding: 17px; display: grid; gap: 13px; align-content: start; }
-.exam-panel legend, .exam-panel h2 { font-size: 16px; font-weight: 750; }
-.exam-panel legend { padding: 0 6px; }
+.exam-panel h2 { font-size: 16px; font-weight: 750; }
 .exam-panel .quiz-question h2 { font-size: clamp(17px, 3vw, 22px); line-height: 1.28; overflow-wrap: anywhere; }
 .exam-panel > .button { justify-self: start; }
 .exam-material-group { display: grid; gap: 6px; }
