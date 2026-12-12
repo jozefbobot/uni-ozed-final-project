@@ -1,8 +1,8 @@
-import { AlertCircle, ExternalLink, FileText, LoaderCircle, Presentation, X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { AlertCircle, Check, ExternalLink, FileText, LoaderCircle, Presentation, X } from "lucide-react";
+import { useEffect, useId, useRef } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { api } from "./api";
-import type { Band, Material, MaterialType, Progress, Scale, SourceLabel } from "./api";
+import type { Band, MaterialReference, MaterialType, Progress, QuizQuestion, Scale, ScorePoint, SourceLabel } from "./api";
 
 const percentFormatter = new Intl.NumberFormat("sk-SK", { maximumFractionDigits: 2 });
 const numberFormatter = new Intl.NumberFormat("sk-SK", { maximumFractionDigits: 1 });
@@ -62,6 +62,39 @@ export function Score({ progress, scale, size = "normal", label }: {
   </div>;
 }
 
+export function ScoreHistory({ points, scale }: { points: ScorePoint[]; scale: Scale }) {
+  const scores = points.map((point) => formatPercent(point.percent));
+  return <div className="score-history">
+    <small>Vývoj skóre</small>
+    {points.length ? <div className="score-history-bars" role="img"
+      aria-label={`Vývoj skóre od najstaršieho výsledku. ${scores.join(", ")}`}>
+      {points.map((point, index) => <span key={point.createdAt} title={scores[index]}
+        style={{ height: `${point.percent}%`, backgroundColor: bandAt(scale, point.percent).color }} />)}
+    </div> : <span className="score-history-empty">Bez pokusov</span>}
+  </div>;
+}
+
+export function QuizAnswerInput({ question, selected, select, disabled = false }: {
+  question: QuizQuestion; selected: string; select: (answer: string) => void; disabled?: boolean;
+}) {
+  const group = useId();
+  if (question.kind === "OPEN") {
+    return <label className="field sr-caption">Tvoja odpoveď
+      <textarea value={selected} onChange={(event) => select(event.target.value)} maxLength={4000}
+        placeholder="Napíš stručnú odpoveď…" rows={4} disabled={disabled} />
+    </label>;
+  }
+  return <fieldset className="options" disabled={disabled}>
+    <legend className="sr-only">Možnosti odpovede</legend>
+    {question.options.map((option, index) => <label key={index}
+      className={`option ${selected === String(index) ? "selected" : ""}`}>
+      <input type="radio" name={group} checked={selected === String(index)} onChange={() => select(String(index))} />
+      <span className="option-key">{String.fromCharCode(65 + index)}</span><span>{option}</span>
+      {selected === String(index) && <Check size={17} className="option-check" />}
+    </label>)}
+  </fieldset>;
+}
+
 export function StatusNotice({ children, error = false }: { children: ReactNode; error?: boolean }) {
   return <div className={`notice ${error ? "notice-error" : ""}`} role={error ? "alert" : "status"}>
     {error ? <AlertCircle size={18} /> : <LoaderCircle size={18} className="spin" />}
@@ -92,7 +125,7 @@ export function Dialog({ title, children, close, wide = false }: {
 }
 
 export function Sources({ material, sources, open, limit = 0 }: {
-  material: Material; sources: SourceLabel[]; open: (source: SourceLabel) => void; limit?: number;
+  material: MaterialReference; sources: SourceLabel[]; open: (source: SourceLabel) => void; limit?: number;
 }) {
   const locations = new Map<number, SourceLabel>();
   for (const source of sources) {

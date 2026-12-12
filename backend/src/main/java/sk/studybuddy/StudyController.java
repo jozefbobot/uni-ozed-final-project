@@ -40,12 +40,18 @@ class StudyController {
     @PostMapping("/folders")
     @ResponseStatus(HttpStatus.CREATED)
     Folder createFolder(@RequestBody FolderInput input) {
-        return study.saveFolder(null, input.name(), input.scaleId());
+        return study.saveFolder(null, input.name(), input.scaleId(), input.coverageTarget());
     }
 
     @PutMapping("/folders/{id}")
     Folder updateFolder(@PathVariable String id, @RequestBody FolderInput input) {
-        return study.saveFolder(id, input.name(), input.scaleId());
+        return study.saveFolder(id, input.name(), input.scaleId(), input.coverageTarget());
+    }
+
+    @DeleteMapping("/folders/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void deleteFolder(@PathVariable String id) {
+        study.deleteFolder(id);
     }
 
     @PostMapping("/scales")
@@ -57,13 +63,20 @@ class StudyController {
     @PostMapping(path = "/folders/{id}/materials", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.ACCEPTED)
     MaterialSummary upload(@PathVariable String id, @RequestParam MultipartFile file,
-                           @RequestParam(defaultValue = "false") boolean useImages) throws IOException {
-        return study.upload(id, file, useImages);
+                           @RequestParam(defaultValue = "false") boolean useImages,
+                           @RequestParam(required = false) Integer coverageTarget) throws IOException {
+        return study.upload(id, file, useImages, coverageTarget);
     }
 
     @GetMapping("/materials/{id}")
     MaterialDetail material(@PathVariable String id) {
         return study.detail(id);
+    }
+
+    @DeleteMapping("/materials/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void deleteMaterial(@PathVariable String id) {
+        study.deleteMaterial(id);
     }
 
     @PostMapping("/materials/{id}/retry")
@@ -95,10 +108,30 @@ class StudyController {
         return study.source(id, sourceId);
     }
 
+    @PostMapping(path = "/materials/{id}/results-pdf", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    ResponseEntity<byte[]> resultsPdf(@PathVariable String id,
+                                      @RequestParam(required = false) MultipartFile layout) throws IOException {
+        Material material = study.material(id);
+        var export = study.resultsPdf(material, layout);
+        String baseName = material.fileName().substring(0, material.fileName().lastIndexOf('.'));
+        var disposition = ContentDisposition.inline()
+                .filename(baseName + "-vysledky.pdf", StandardCharsets.UTF_8).build();
+        return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF).cacheControl(CacheControl.noStore())
+                .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
+                .header("X-Content-Type-Options", "nosniff")
+                .header("X-StudyBuddy-Unmatched-Sources", Integer.toString(export.unmatched()))
+                .body(export.bytes());
+    }
+
     @GetMapping("/materials/{id}/quiz")
     Quiz quiz(@PathVariable String id, @RequestParam(required = false) String topic,
               @RequestParam(required = false) String subtopic) {
         return study.quiz(id, topic, subtopic);
+    }
+
+    @GetMapping("/exams/materials")
+    List<ExamMaterial> examMaterials() {
+        return study.examMaterials();
     }
 
     @PostMapping("/materials/{id}/answers")
@@ -106,7 +139,7 @@ class StudyController {
         return study.answer(id, input.questionId(), input.attemptId(), input.answer());
     }
 
-    record FolderInput(String name, String scaleId) {}
+    record FolderInput(String name, String scaleId, Integer coverageTarget) {}
     record ScaleInput(String name, List<Band> bands) {}
     record AnswerInput(String attemptId, String questionId, String answer) {}
 }

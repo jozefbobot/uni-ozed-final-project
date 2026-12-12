@@ -1,17 +1,33 @@
 import {
-  ArrowRight, BookOpen, Check, CircleHelp, FilePlus2, FileText, GraduationCap, LoaderCircle, Plus, Trash2, Upload,
+  ArrowRight, ArrowUpRight, BookOpen, CircleHelp, Download, FilePlus2, FileText, GraduationCap, LoaderCircle, Plus, Trash2, Upload,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { api, errorMessage } from "./api";
-import type { AnswerResult, Band, Folder, Material, ModelStatus, Quiz, Scale, Source, SourceLabel } from "./api";
-import { Dialog, formatPercent, formatSize, Sources, StatusNotice, plural } from "./components";
+import { api, DEFAULT_COVERAGE_TARGET, errorMessage } from "./api";
+import type { AnswerResult, Band, Folder, Material, MaterialReference, ModelStatus, Quiz, Scale, Source, SourceLabel } from "./api";
+import { Dialog, formatPercent, formatSize, QuizAnswerInput, Sources, StatusNotice, plural } from "./components";
+
+function CoverageSlider({ value, onChange, hint }: {
+  value: number; onChange: (value: number) => void; hint: string;
+}) {
+  const id = useId();
+  return <div className="field">
+    <label htmlFor={id} className="coverage-slider-heading">
+      Cieľ pokrytia podkladu <strong aria-hidden="true">{formatPercent(value)}</strong>
+    </label>
+    <input id={id} className="coverage-range" type="range" min={1} max={100} step={1} value={value}
+      aria-valuetext={formatPercent(value)} aria-describedby={id + "-hint"}
+      onChange={(event) => onChange(event.target.valueAsNumber)} />
+    <p id={id + "-hint"} className="muted small-text">{hint}</p>
+  </div>;
+}
 
 export function FolderDialog({ folder, scales, close, saved }: {
   folder?: Folder; scales: Scale[]; close: () => void; saved: (folder: Folder) => void;
 }) {
   const [name, setName] = useState(folder?.name ?? "");
   const [scale, setScale] = useState(folder?.scaleId ?? scales[0]?.id ?? "standard");
+  const [coverageTarget, setCoverageTarget] = useState(folder?.coverageTarget ?? DEFAULT_COVERAGE_TARGET);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -20,7 +36,7 @@ export function FolderDialog({ folder, scales, close, saved }: {
     setBusy(true);
     setError("");
     try {
-      saved(await api.saveFolder(name, scale, folder?.id));
+      saved(await api.saveFolder(name, scale, coverageTarget, folder?.id));
     } catch (failure) {
       setError(errorMessage(failure));
     } finally {
@@ -39,6 +55,8 @@ export function FolderDialog({ folder, scales, close, saved }: {
           {scales.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}
         </select>
       </label>
+      <CoverageSlider value={coverageTarget} onChange={setCoverageTarget}
+        hint="Predvolený cieľ pre nové podklady v tejto zložke." />
       {error && <StatusNotice error>{error}</StatusNotice>}
       <div className="dialog-actions">
         <button type="button" className="button secondary" onClick={close}>Zrušiť</button>
@@ -120,6 +138,7 @@ export function UploadDialog({ folder, model, close, saved }: {
 }) {
   const [file, setFile] = useState<File | null>(null);
   const [useImages, setUseImages] = useState(false);
+  const [coverageTarget, setCoverageTarget] = useState(folder.coverageTarget ?? DEFAULT_COVERAGE_TARGET);
   const [dragging, setDragging] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -143,7 +162,7 @@ export function UploadDialog({ folder, model, close, saved }: {
     setBusy(true);
     setError("");
     try {
-      saved(await api.upload(folder.id, file, useImages));
+      saved(await api.upload(folder.id, file, useImages, coverageTarget));
     } catch (failure) {
       setError(errorMessage(failure));
     } finally {
@@ -168,6 +187,8 @@ export function UploadDialog({ folder, model, close, saved }: {
         onChange={(event) => setUseImages(event.target.checked)} />
         <span><strong>Zahrnúť obrázky z PDF</strong><small>Vhodné, keď sú dôležité grafy, schémy alebo skenované strany.</small></span>
       </label>}
+      <CoverageSlider value={coverageTarget} onChange={setCoverageTarget}
+        hint="Vyšší cieľ môže vytvoriť viac otázok a predĺžiť spracovanie." />
       {!model.configured && <p className="inline-info">Pre spracovanie vlastného súboru doplň API kľúč v <code>.env</code>.
         Nahratý podklad budeš môcť spracovať po reštarte.</p>}
       {error && <StatusNotice error>{error}</StatusNotice>}
@@ -182,7 +203,7 @@ export function UploadDialog({ folder, model, close, saved }: {
 }
 
 export function SourceDialog({ material, source, close }: {
-  material: Material; source: SourceLabel; close: () => void;
+  material: MaterialReference; source: SourceLabel; close: () => void;
 }) {
   return <Dialog title={source.label} close={close} wide>
     <p className="muted small-text">{material.fileName}</p>
@@ -191,7 +212,7 @@ export function SourceDialog({ material, source, close }: {
   </Dialog>;
 }
 
-function SourceExcerpt({ material, source }: { material: Material; source: SourceLabel }) {
+function SourceExcerpt({ material, source }: { material: MaterialReference; source: SourceLabel }) {
   const [data, setData] = useState<Source | null>(null);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -205,8 +226,100 @@ function SourceExcerpt({ material, source }: { material: Material; source: Sourc
   return <div className="excerpt">{data.text || "Na tomto mieste je obrázkový obsah. Otvor originál podkladu."}</div>;
 }
 
-export function QuizDialog({ material, topic, subtopic, close, onAnswer }: {
-  material: Material; topic?: string; subtopic?: string; close: () => void; onAnswer: () => void;
+export function DeleteDialog({ title, name, description, remove, close }: {
+  title: string; name: string; description: string; remove: () => Promise<void>; close: () => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try { await remove(); }
+    catch (failure) { setError(errorMessage(failure)); }
+    finally { setBusy(false); }
+  }
+
+  return <Dialog title={title} close={() => { if (!busy) close(); }}>
+    <form className="dialog-form" onSubmit={submit}>
+      <p className="delete-name"><strong>{name}</strong></p>
+      <p className="muted">{description}</p>
+      {error && <StatusNotice error>{error}</StatusNotice>}
+      <div className="dialog-actions">
+        <button type="button" className="button secondary" onClick={close} disabled={busy} autoFocus>Zrušiť</button>
+        <button type="submit" className="button danger" disabled={busy}>
+          {busy ? <LoaderCircle size={16} className="spin" /> : <Trash2 size={16} />}Odstrániť
+        </button>
+      </div>
+    </form>
+  </Dialog>;
+}
+
+export function ResultsPdfDialog({ material, close }: { material: Material; close: () => void }) {
+  const [layout, setLayout] = useState<File | null>(null);
+  const [revision, retry] = useState(0);
+  const [result, setResult] = useState<{ url: string; unmatched: number } | null>(null);
+  const [error, setError] = useState("");
+  const fileName = material.fileName.replace(/\.[^.]+$/, "") + "-vysledky.pdf";
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let url = "";
+    setResult(null);
+    setError("");
+    api.resultsPdf(material.id, layout, controller.signal).then(({ pdf, unmatched }) => {
+      if (controller.signal.aborted) return;
+      url = URL.createObjectURL(pdf);
+      setResult({ url, unmatched });
+    }).catch((failure) => {
+      if (!controller.signal.aborted) setError(errorMessage(failure));
+    });
+    return () => {
+      controller.abort();
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [material.id, layout, revision]);
+
+  return <Dialog title="PDF s výsledkami" close={close}>
+    <div className="dialog-form">
+      <p className="muted">Farby vychádzajú z poslednej odpovede na každú otázku.</p>
+      <ul className="pdf-legend">
+        <li><span className="pdf-correct" />Správne</li>
+        <li><span className="pdf-partial" />Polovičný bod alebo zmiešané výsledky</li>
+        <li><span className="pdf-wrong" />Nesprávne</li>
+      </ul>
+      {!result && !error && <StatusNotice>Pripravujem PDF s výsledkami.</StatusNotice>}
+      {error && <StatusNotice error>{error}</StatusNotice>}
+      {!!result?.unmatched && <StatusNotice>
+        {result.unmatched} hodnotených úryvkov sa nepodarilo nájsť v PDF. Zostali bez farby.
+      </StatusNotice>}
+      {material.type !== "PDF" && <details className="pdf-layout" open={error ? true : undefined}>
+        <summary>Použiť vlastný PDF export</summary>
+        <label className="field">
+          {material.type === "WORD"
+            ? "Vyber PDF uložený z pôvodného Wordu."
+            : "Vyber PDF pôvodnej prezentácie s jednou snímkou na stranu."}
+          <input type="file" accept=".pdf,application/pdf" onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) setLayout(file);
+          }} />
+        </label>
+      </details>}
+      {error && <div className="dialog-actions">
+        <button className="button secondary" onClick={() => retry((value) => value + 1)}>Skúsiť znova</button>
+      </div>}
+      {result && <div className="dialog-actions">
+        <a className="button secondary" href={result.url} download={fileName}><Download size={16} />Stiahnuť PDF</a>
+        <a className="button primary" href={result.url} target="_blank" rel="noreferrer">Otvoriť PDF <ArrowUpRight size={16} /></a>
+      </div>}
+    </div>
+  </Dialog>;
+}
+
+export function QuizDialog({ material, topic, subtopic, close, onAnswer, openPdf }: {
+  material: Material; topic?: string; subtopic?: string; close: () => void; onAnswer: () => void; openPdf?: () => void;
 }) {
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [index, setIndex] = useState(0);
@@ -273,7 +386,10 @@ export function QuizDialog({ material, topic, subtopic, close, onAnswer }: {
       <strong className="completion-score">{formatPercent(totalPoints * 50 / length)}</strong>
       <p className="muted">{plural(length, "zodpovedaná otázka", "zodpovedané otázky", "zodpovedaných otázok")}.
         Výsledky podtém boli aktualizované.</p>
-      <button className="button primary" onClick={close}>Späť na výsledky <ArrowRight size={16} /></button>
+      <div className="dialog-actions">
+        {openPdf && <button className="button secondary" onClick={openPdf}><FileText size={16} />PDF s výsledkami</button>}
+        <button className="button primary" onClick={close}>Späť na výsledky <ArrowRight size={16} /></button>
+      </div>
     </div>}
     {question && <form className="quiz-form" onSubmit={submit}>
       <div className="quiz-status">
@@ -284,20 +400,7 @@ export function QuizDialog({ material, topic, subtopic, close, onAnswer }: {
         <span className="quiz-mode"><CircleHelp size={15} />{question.kind === "CHOICE" ? "Vyber jednu možnosť" : "Odpovedz vlastnými slovami"}</span>
         <h3>{question.prompt}</h3>
       </div>
-      {question.kind === "CHOICE"
-        ? <fieldset className="options" disabled={busy || !!result}>
-          <legend className="sr-only">Možnosti odpovede</legend>
-          {question.options.map((option, optionIndex) => <label key={optionIndex}
-            className={`option ${selected === String(optionIndex) ? "selected" : ""}`}>
-            <input type="radio" name="answer" checked={selected === String(optionIndex)} onChange={() => select(String(optionIndex))} />
-            <span className="option-key">{String.fromCharCode(65 + optionIndex)}</span><span>{option}</span>
-            {selected === String(optionIndex) && <Check size={17} className="option-check" />}
-          </label>)}
-        </fieldset>
-        : <label className="field sr-caption">Tvoja odpoveď
-          <textarea value={selected} onChange={(event) => select(event.target.value)} maxLength={4000}
-            placeholder="Napíš stručnú odpoveď…" rows={4} disabled={busy || !!result} />
-        </label>}
+      <QuizAnswerInput question={question} selected={selected} select={select} disabled={busy || !!result} />
       {error && <StatusNotice error>{error}</StatusNotice>}
       {result && <div className={`feedback feedback-${result.halfPoints}`} role="status">
         <div className="feedback-title"><strong>{result.feedback}</strong><span>{result.halfPoints / 2} / 1 b</span></div>

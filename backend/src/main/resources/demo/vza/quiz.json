@@ -1,0 +1,4155 @@
+{
+  "content": {
+    "sources": [
+      {
+        "id": "s1-1",
+        "position": 1,
+        "label": "Odsek 1",
+        "text": "Výpočtová zložitosť algoritmov"
+      },
+      {
+        "id": "s2-1",
+        "position": 2,
+        "label": "Odsek 2",
+        "text": "Časová výpočtová zložitosť"
+      },
+      {
+        "id": "s3-1",
+        "position": 3,
+        "label": "Odsek 3",
+        "text": "Efektívne algoritmy potrebujeme, lebo spolu s rastom výpočtovej sily bežných počítačov rastie aj objem dát, ktoré potrebujeme spracovať."
+      },
+      {
+        "id": "s4-1",
+        "position": 4,
+        "label": "Odsek 4",
+        "text": "Ako porovnať dva algoritmy?"
+      },
+      {
+        "id": "s5-1",
+        "position": 5,
+        "label": "Odsek 5",
+        "text": "Experimentálne – spustiť výpočet a zistiť, ktorý skonči skôr"
+      },
+      {
+        "id": "s6-1",
+        "position": 6,
+        "label": "Odsek 6",
+        "text": "Spočítať počet krokov výpočtu – vyjadriť ako funkciu závislú od veľkosti vstupu"
+      },
+      {
+        "id": "s7-1",
+        "position": 7,
+        "label": "Odsek 7",
+        "text": "Nech k(v) je počet krokov výpočtu, ktoré vykoná algoritmus pri spracovaní vstupu n."
+      },
+      {
+        "id": "s8-1",
+        "position": 8,
+        "label": "Odsek 8",
+        "text": "Časová výpočtová zložitosť algoritmu je funkcia T taká, že hodnota T(n) je najväčší počet krokov výpočtu, ktoré algoritmus vykoná pri spracovaní ľubovoľného vstupu veľkosti n."
+      },
+      {
+        "id": "s9-1",
+        "position": 9,
+        "label": "Odsek 9",
+        "text": "T(n) = max{k(v); v je vstupu veľkosti n}"
+      },
+      {
+        "id": "s10-1",
+        "position": 10,
+        "label": "Odsek 10",
+        "text": "Nech Wn je množina všetkých vstupov veľkosti n."
+      },
+      {
+        "id": "s11-1",
+        "position": 11,
+        "label": "Odsek 11",
+        "text": "Nech k(v) je počet krokov, ktoré vykoná algoritmus pri spracovaní vstupu v veľkosti n."
+      },
+      {
+        "id": "s12-1",
+        "position": 12,
+        "label": "Odsek 12",
+        "text": "Priemerná časová výpočtová zložitosť algoritmu je funkcia T taká, že hodnota T(n) je priemerný počet krokov, ktoré algoritmus vykoná pri spracovaní ľubovoľného vstupu veľkosti n."
+      },
+      {
+        "id": "s13-1",
+        "position": 13,
+        "label": "Odsek 13",
+        "text": "Asymptotická výpočtová zložitosť."
+      },
+      {
+        "id": "s14-1",
+        "position": 14,
+        "label": "Odsek 14",
+        "text": "Nech f a g sú rastúce funkcie na prirodzených číslach."
+      },
+      {
+        "id": "s15-1",
+        "position": 15,
+        "label": "Odsek 15",
+        "text": "Potom funkcia g je asymptotickou hornou hranicou funkcie f, ak existujú kladné konštanty c, m také, že pre všetky n ≥ m platí f(n) ≤ c.g(n). Píšeme f(n) = O(g(n))."
+      },
+      {
+        "id": "s16-1",
+        "position": 16,
+        "label": "Odsek 16",
+        "text": "Potom funkcie g je asymptotickou dolnou hranicou funkcie f, ak existujú kladné konštanty c, m také, že pre všetky n ≥ m platí f(n) ≥ c.g(n). Píšeme f(n) = Ω(g(n))."
+      },
+      {
+        "id": "s17-1",
+        "position": 17,
+        "label": "Odsek 17",
+        "text": "Ak f(n) = O(g(n)) = Ω(g(n)), tak g je rád rýchlosti stúpania funkcie f."
+      },
+      {
+        "id": "s18-1",
+        "position": 18,
+        "label": "Odsek 18",
+        "text": "Pamäťová výpočtová zložitosť"
+      },
+      {
+        "id": "s19-1",
+        "position": 19,
+        "label": "Odsek 19",
+        "text": "Nech p(v) je veľkosť pamäte, ktorá sa obsadí vykonaním algoritmu pri spracovaní vstupu v."
+      },
+      {
+        "id": "s20-1",
+        "position": 20,
+        "label": "Odsek 20",
+        "text": "Pamäťová (priestorová) výpočtová zložitosť algoritmu je funkcia S taká, že hodnota S(n) je najväčšia veľkosť pamäte, ktorá sa obsadí vykonávaním algoritmu pri spracúvaní ľubovoľného vstupu veľkosti n."
+      },
+      {
+        "id": "s21-1",
+        "position": 21,
+        "label": "Odsek 21",
+        "text": "S(n) = max{p(v); v je vstup veľkosti n}"
+      },
+      {
+        "id": "s22-1",
+        "position": 22,
+        "label": "Odsek 22",
+        "text": "Určovanie časovej výpočtovej zložitosti"
+      },
+      {
+        "id": "s23-1",
+        "position": 23,
+        "label": "Odsek 23",
+        "text": "Sekvencia príkazov"
+      },
+      {
+        "id": "s24-1",
+        "position": 24,
+        "label": "Odsek 24",
+        "text": "P1; P2; ... ; Pk"
+      },
+      {
+        "id": "s25-1",
+        "position": 25,
+        "label": "Odsek 25",
+        "text": "T(n) = TP1(n) + TP2(n) + ... + TPk(n)"
+      },
+      {
+        "id": "s26-1",
+        "position": 26,
+        "label": "Odsek 26",
+        "text": "Vetvenie"
+      },
+      {
+        "id": "s27-1",
+        "position": 27,
+        "label": "Odsek 27",
+        "text": "if (podmienka) then P1; else P2;"
+      },
+      {
+        "id": "s28-1",
+        "position": 28,
+        "label": "Odsek 28",
+        "text": "T(n) = Tpodmienka(n) + max{TP1(n), TP2(n)}"
+      },
+      {
+        "id": "s29-1",
+        "position": 29,
+        "label": "Odsek 29",
+        "text": "Cyklus"
+      },
+      {
+        "id": "s30-1",
+        "position": 30,
+        "label": "Odsek 30",
+        "text": "while (podmienka) do Pi;"
+      },
+      {
+        "id": "s31-1",
+        "position": 31,
+        "label": "Odsek 31",
+        "text": "for (i od d po h) Pi;"
+      },
+      {
+        "id": "s32-1",
+        "position": 32,
+        "label": "Odsek 32",
+        "text": "T(n) = Σ(Tpodmienka(n) + TPi(n))"
+      },
+      {
+        "id": "s33-1",
+        "position": 33,
+        "label": "Odsek 33",
+        "text": "Triedenie"
+      },
+      {
+        "id": "s34-1",
+        "position": 34,
+        "label": "Odsek 34",
+        "text": "Triediť môžeme nielen čísla, ale hodnoty z ľubovoľnej množiny, na ktorej je definovaná relácia usporiadania"
+      },
+      {
+        "id": "s35-1",
+        "position": 35,
+        "label": "Odsek 35",
+        "text": "Triediť môžeme vzostupne, ale aj zostupne"
+      },
+      {
+        "id": "s36-1",
+        "position": 36,
+        "label": "Odsek 36",
+        "text": "Triedená postupnosť môže byť uložená v poli, ale aj v súbore"
+      },
+      {
+        "id": "s37-1",
+        "position": 37,
+        "label": "Odsek 37",
+        "text": "Triedenie výmenami – bublinové triedenie"
+      },
+      {
+        "id": "s38-1",
+        "position": 38,
+        "label": "Odsek 38",
+        "text": "Porovnávajú sa a v prípade potreby vymieňajú susedné prvky v poli"
+      },
+      {
+        "id": "s39-1",
+        "position": 39,
+        "label": "Odsek 39",
+        "text": "Varianty:"
+      },
+      {
+        "id": "s40-1",
+        "position": 40,
+        "label": "Odsek 40",
+        "text": "Maximom sa presúva dozadu"
+      },
+      {
+        "id": "s41-1",
+        "position": 41,
+        "label": "Odsek 41",
+        "text": "Minimum sa presúva dopredu"
+      },
+      {
+        "id": "s42-1",
+        "position": 42,
+        "label": "Odsek 42",
+        "text": "Zníženie počtu porovnaní v bublinovom triedení:"
+      },
+      {
+        "id": "s43-1",
+        "position": 43,
+        "label": "Odsek 43",
+        "text": "Mení sa smer porovnania (pretriasanie - shakesort)"
+      },
+      {
+        "id": "s44-1",
+        "position": 44,
+        "label": "Odsek 44",
+        "text": "Sleduje sa, či sa uskutočnila výmena, ak nie, cyklus sa ukončí"
+      },
+      {
+        "id": "s45-1",
+        "position": 45,
+        "label": "Odsek 45",
+        "text": "Zapamätá sa index poslednej výmeny, porovnáva sa len po tento index"
+      },
+      {
+        "id": "s46-1",
+        "position": 46,
+        "label": "Odsek 46",
+        "text": "Nemá vplyv na počet výmen"
+      },
+      {
+        "id": "s47-1",
+        "position": 47,
+        "label": "Odsek 47",
+        "text": "Počet výmen v bublinovom triedení"
+      },
+      {
+        "id": "s48-1",
+        "position": 48,
+        "label": "Odsek 48",
+        "text": "Inverzia je dvojica a[i], a[j] taká, že i<j a zároveň a[i] > a[j]"
+      },
+      {
+        "id": "s49-1",
+        "position": 49,
+        "label": "Odsek 49",
+        "text": "Pri výmene dvoch susedných prvkov sa počet inverzií zmenší práve o 1"
+      },
+      {
+        "id": "s50-1",
+        "position": 50,
+        "label": "Odsek 50",
+        "text": "Počet výmen v bublinovom triedení sa rovná počtu inverzií vo vstupnej postupnosti (jedná výmena odstráni jednu inverziu)"
+      },
+      {
+        "id": "s51-1",
+        "position": 51,
+        "label": "Odsek 51",
+        "text": "Časová výpočtová zložitosť bublinového triedenia"
+      },
+      {
+        "id": "s52-1",
+        "position": 52,
+        "label": "Odsek 52",
+        "text": "Počet inverzií v najhoršom prípade"
+      },
+      {
+        "id": "s53-1",
+        "position": 53,
+        "label": "Odsek 53",
+        "text": "T(n) = 0 + 1 + ... + n-1 = (n-1).n/2"
+      },
+      {
+        "id": "s54-1",
+        "position": 54,
+        "label": "Odsek 54",
+        "text": "Quicksort"
+      },
+      {
+        "id": "s55-1",
+        "position": 55,
+        "label": "Odsek 55",
+        "text": "Porovnávajú a vymieňajú sa prvky na väčšie vzdialenosti"
+      },
+      {
+        "id": "s56-1",
+        "position": 56,
+        "label": "Odsek 56",
+        "text": "Pri každej výmene sa odstráni aspoň jedna inverzia"
+      },
+      {
+        "id": "s57-1",
+        "position": 57,
+        "label": "Odsek 57",
+        "text": "Počet výmen ≤ počet inverzií"
+      },
+      {
+        "id": "s58-1",
+        "position": 58,
+        "label": "Odsek 58",
+        "text": "Algoritmus „rozdeľuj a panuj“"
+      },
+      {
+        "id": "s59-1",
+        "position": 59,
+        "label": "Odsek 59",
+        "text": "Varianty:"
+      },
+      {
+        "id": "s60-1",
+        "position": 60,
+        "label": "Odsek 60",
+        "text": "Vyber pivota"
+      },
+      {
+        "id": "s61-1",
+        "position": 61,
+        "label": "Odsek 61",
+        "text": "Prvý prvok"
+      },
+      {
+        "id": "s62-1",
+        "position": 62,
+        "label": "Odsek 62",
+        "text": "Prostredný prvok"
+      },
+      {
+        "id": "s63-1",
+        "position": 63,
+        "label": "Odsek 63",
+        "text": "Náhodný prvok"
+      },
+      {
+        "id": "s64-1",
+        "position": 64,
+        "label": "Odsek 64",
+        "text": "Rozdelenie poľa podľa pivota"
+      },
+      {
+        "id": "s65-1",
+        "position": 65,
+        "label": "Odsek 65",
+        "text": "<x | x | ≥x"
+      },
+      {
+        "id": "s66-1",
+        "position": 66,
+        "label": "Odsek 66",
+        "text": "≤x | ≥x"
+      },
+      {
+        "id": "s67-1",
+        "position": 67,
+        "label": "Odsek 67",
+        "text": "<x | =x | >x"
+      },
+      {
+        "id": "s68-1",
+        "position": 68,
+        "label": "Odsek 68",
+        "text": "Rekurzívne triedenie rozdelených časti poľa"
+      },
+      {
+        "id": "s69-1",
+        "position": 69,
+        "label": "Odsek 69",
+        "text": "Quicksort s pomocným poľom"
+      },
+      {
+        "id": "s70-1",
+        "position": 70,
+        "label": "Odsek 70",
+        "text": "Pivot – prvý prvok v poli"
+      },
+      {
+        "id": "s71-1",
+        "position": 71,
+        "label": "Odsek 71",
+        "text": "Rozdelenie: <x | x | ≥x"
+      },
+      {
+        "id": "s72-1",
+        "position": 72,
+        "label": "Odsek 72",
+        "text": "Výpočtová zložitosť"
+      },
+      {
+        "id": "s73-1",
+        "position": 73,
+        "label": "Odsek 73",
+        "text": "Najhorší prípad – keď sa za pivota vyberie v každom rozdeľovaní minimum alebo maximum"
+      },
+      {
+        "id": "s74-1",
+        "position": 74,
+        "label": "Odsek 74",
+        "text": "T(n) = O(n2)"
+      },
+      {
+        "id": "s75-1",
+        "position": 75,
+        "label": "Odsek 75",
+        "text": "Najlepší prípad – keď sa za pivota vyberie v každom rozdeľovaní medián"
+      },
+      {
+        "id": "s76-1",
+        "position": 76,
+        "label": "Odsek 76",
+        "text": "T(n) = O(n log n)"
+      },
+      {
+        "id": "s77-1",
+        "position": 77,
+        "label": "Odsek 77",
+        "text": "Priemerný prípad"
+      },
+      {
+        "id": "s78-1",
+        "position": 78,
+        "label": "Odsek 78",
+        "text": "T(n) = O(n log n)"
+      },
+      {
+        "id": "s79-1",
+        "position": 79,
+        "label": "Odsek 79",
+        "text": "Pamäťová výpočtová zložitosť"
+      },
+      {
+        "id": "s80-1",
+        "position": 80,
+        "label": "Odsek 80",
+        "text": "S(n) = O(n + log n)"
+      },
+      {
+        "id": "s81-1",
+        "position": 81,
+        "label": "Odsek 81",
+        "text": "Triedi sa na mieste O(n) a pri rekurzii sa obsadí zásobník veľkosti priemerne O(log n)"
+      },
+      {
+        "id": "s82-1",
+        "position": 82,
+        "label": "Odsek 82",
+        "text": "Triedenie zlučovaním – margesort"
+      },
+      {
+        "id": "s83-1",
+        "position": 83,
+        "label": "Odsek 83",
+        "text": "Metóda „rozdeľuj a panuj“"
+      },
+      {
+        "id": "s84-1",
+        "position": 84,
+        "label": "Odsek 84",
+        "text": "Postupnosť sa rozdelí na dve polovice, ktoré sa utriedia (rozdeľuj)"
+      },
+      {
+        "id": "s85-1",
+        "position": 85,
+        "label": "Odsek 85",
+        "text": "Utriedené polovice sa zlúčia do jednej utriedenej postupnosti (panuj)"
+      },
+      {
+        "id": "s86-1",
+        "position": 86,
+        "label": "Odsek 86",
+        "text": "Vhodné aj na triedenie súborov"
+      },
+      {
+        "id": "s87-1",
+        "position": 87,
+        "label": "Odsek 87",
+        "text": "Varianty:"
+      },
+      {
+        "id": "s88-1",
+        "position": 88,
+        "label": "Odsek 88",
+        "text": "Dvojcestné"
+      },
+      {
+        "id": "s89-1",
+        "position": 89,
+        "label": "Odsek 89",
+        "text": "Viaccestné zlučovanie"
+      },
+      {
+        "id": "s90-1",
+        "position": 90,
+        "label": "Odsek 90",
+        "text": "Výpočtová zložitosť algoritmu"
+      },
+      {
+        "id": "s91-1",
+        "position": 91,
+        "label": "Odsek 91",
+        "text": "Pamäťová"
+      },
+      {
+        "id": "s92-1",
+        "position": 92,
+        "label": "Odsek 92",
+        "text": "S(n) = O(2n + log n)"
+      },
+      {
+        "id": "s93-1",
+        "position": 93,
+        "label": "Odsek 93",
+        "text": "Na zlučovanie je potrebná pomocná pamäť veľkosti vstupnej postupnosti – spolu O(2n) a zásobník veľkosti O(log n)"
+      },
+      {
+        "id": "s94-1",
+        "position": 94,
+        "label": "Odsek 94",
+        "text": "Časová"
+      },
+      {
+        "id": "s95-1",
+        "position": 95,
+        "label": "Odsek 95",
+        "text": "T(n) = O(n log n)"
+      },
+      {
+        "id": "s96-1",
+        "position": 96,
+        "label": "Odsek 96",
+        "text": "Triedenie výberom"
+      },
+      {
+        "id": "s97-1",
+        "position": 97,
+        "label": "Odsek 97",
+        "text": "Výberom maxima"
+      },
+      {
+        "id": "s98-1",
+        "position": 98,
+        "label": "Odsek 98",
+        "text": "Výberom minima"
+      },
+      {
+        "id": "s99-1",
+        "position": 99,
+        "label": "Odsek 99",
+        "text": "T(n) = O(n2)"
+      },
+      {
+        "id": "s100-1",
+        "position": 100,
+        "label": "Odsek 100",
+        "text": "Haldové triedenie – čiastočné usporiadanie poľa do haldy, v ktorej je maximum v koreni"
+      },
+      {
+        "id": "s101-1",
+        "position": 101,
+        "label": "Odsek 101",
+        "text": "T(n) = O(n log(n))"
+      },
+      {
+        "id": "s102-1",
+        "position": 102,
+        "label": "Odsek 102",
+        "text": "Halda je binárny strom s vlastnosťami:"
+      },
+      {
+        "id": "s103-1",
+        "position": 103,
+        "label": "Odsek 103",
+        "text": "Usporiadanie – rodič ≥ potomok"
+      },
+      {
+        "id": "s104-1",
+        "position": 104,
+        "label": "Odsek 104",
+        "text": "Tvar – listy sú najviac v dvoch úrovniach čo najviac vľavo"
+      },
+      {
+        "id": "s105-1",
+        "position": 105,
+        "label": "Odsek 105",
+        "text": "Implementácia haldy v poli"
+      },
+      {
+        "id": "s106-1",
+        "position": 106,
+        "label": "Odsek 106",
+        "text": "Nech a[0..n-1]"
+      },
+      {
+        "id": "s107-1",
+        "position": 107,
+        "label": "Odsek 107",
+        "text": "a[i] je rodič a[2i+1], a[2i+2]"
+      },
+      {
+        "id": "s108-1",
+        "position": 108,
+        "label": "Odsek 108",
+        "text": "a[i] ≥ a[2i], a[i+1] ≥ a[2i+2]"
+      },
+      {
+        "id": "s109-1",
+        "position": 109,
+        "label": "Odsek 109",
+        "text": "a[i] je potomok a[(i-1)/2]"
+      },
+      {
+        "id": "s110-1",
+        "position": 110,
+        "label": "Odsek 110",
+        "text": "a[0] je koreň a maximum"
+      },
+      {
+        "id": "s111-1",
+        "position": 111,
+        "label": "Odsek 111",
+        "text": "Vytvorenie haldy O(n log n)"
+      },
+      {
+        "id": "s112-1",
+        "position": 112,
+        "label": "Odsek 112",
+        "text": "Opakuj O(n) krát"
+      },
+      {
+        "id": "s113-1",
+        "position": 113,
+        "label": "Odsek 113",
+        "text": "Výmena maxima z koreňa s prvok na konci haldy, zníženie počtu prvkov haldy, O(1)"
+      },
+      {
+        "id": "s114-1",
+        "position": 114,
+        "label": "Odsek 114",
+        "text": "Obnovenie haldy O(log n)"
+      },
+      {
+        "id": "s115-1",
+        "position": 115,
+        "label": "Odsek 115",
+        "text": "Výpočtová zložitosť problému"
+      },
+      {
+        "id": "s116-1",
+        "position": 116,
+        "label": "Odsek 116",
+        "text": "Časová výpočtová zložitosť TP(n) (alebo pamäťová Sp(n)) problému P rozsahu n je minimum z výpočtových zložitostí TA(n) (alebo SA(n)) všetkých algoritmov A, ktoré riešia problém P."
+      },
+      {
+        "id": "s117-1",
+        "position": 117,
+        "label": "Odsek 117",
+        "text": "Napríklad: P je problém triedenia, jeho ČVZ je minimum zo zložitosti všetkých triediacich algoritmov"
+      },
+      {
+        "id": "s118-1",
+        "position": 118,
+        "label": "Odsek 118",
+        "text": "ČVZ výpočtová zložitosť problému triedenia je O(n log n)"
+      },
+      {
+        "id": "s119-1",
+        "position": 119,
+        "label": "Odsek 119",
+        "text": "Rozdeľuj a panuj (divide and conquer)"
+      },
+      {
+        "id": "s120-1",
+        "position": 120,
+        "label": "Odsek 120",
+        "text": "Fáza rozdeľuj (divide), fáza riešenia (solve), fáza panuj (conquer)"
+      },
+      {
+        "id": "s121-1",
+        "position": 121,
+        "label": "Odsek 121",
+        "text": "Hľadanie maxima metódou rozdeľuj a panuj"
+      },
+      {
+        "id": "s122-1",
+        "position": 122,
+        "label": "Odsek 122",
+        "text": "Počet porovnaní"
+      },
+      {
+        "id": "s123-1",
+        "position": 123,
+        "label": "Odsek 123",
+        "text": "T(n) = n – 1 = O(n)"
+      },
+      {
+        "id": "s124-1",
+        "position": 124,
+        "label": "Odsek 124",
+        "text": "Rovnako ako priamym prehľadávaním"
+      },
+      {
+        "id": "s125-1",
+        "position": 125,
+        "label": "Odsek 125",
+        "text": "S(n) = O(n + log n)"
+      },
+      {
+        "id": "s126-1",
+        "position": 126,
+        "label": "Odsek 126",
+        "text": "Veľkosť poľa + veľkosť zásobníka (počet rekurzívnych vnorení)"
+      },
+      {
+        "id": "s127-1",
+        "position": 127,
+        "label": "Odsek 127",
+        "text": "Horšie ako pri priamom prehľadávaní"
+      },
+      {
+        "id": "s128-1",
+        "position": 128,
+        "label": "Odsek 128",
+        "text": "Druhé maximum metódou rozdeľuj a panuj"
+      },
+      {
+        "id": "s129-1",
+        "position": 129,
+        "label": "Odsek 129",
+        "text": "Rekurzívne sa určí prvé a druhé maximum z prvej a druhej polovice poľa"
+      },
+      {
+        "id": "s130-1",
+        "position": 130,
+        "label": "Odsek 130",
+        "text": "Vo fáze „panuj“ zo štyroch hodnôt na dve porovnania určí max1, max2"
+      },
+      {
+        "id": "s131-1",
+        "position": 131,
+        "label": "Odsek 131",
+        "text": "Porovnanie:"
+      },
+      {
+        "id": "s132-1",
+        "position": 132,
+        "label": "Odsek 132",
+        "text": "Priamo: T(n) = 2n – 3 = O(2n)"
+      },
+      {
+        "id": "s133-1",
+        "position": 133,
+        "label": "Odsek 133",
+        "text": "Rozdeľuj a panuj: T(n) = 3/2 n – 2 = O(3/2 n)"
+      },
+      {
+        "id": "s134-1",
+        "position": 134,
+        "label": "Odsek 134",
+        "text": "Triedenie metódou rozdeľuj a panuj"
+      },
+      {
+        "id": "s135-1",
+        "position": 135,
+        "label": "Odsek 135",
+        "text": "Úloha sa rozdelí na dve nezávisle pod úlohy menšieho rozsahu"
+      },
+      {
+        "id": "s136-1",
+        "position": 136,
+        "label": "Odsek 136",
+        "text": "Z výsledkov podúloh sa vytvorí riešenie celej úlohy"
+      },
+      {
+        "id": "s137-1",
+        "position": 137,
+        "label": "Odsek 137",
+        "text": "quicksort, mergesort"
+      },
+      {
+        "id": "s138-1",
+        "position": 138,
+        "label": "Odsek 138",
+        "text": "Zložitosti O(n log n) – lepšie ako priame metódy O(n2)"
+      },
+      {
+        "id": "s139-1",
+        "position": 139,
+        "label": "Odsek 139",
+        "text": "Násobenie matíc"
+      },
+      {
+        "id": "s140-1",
+        "position": 140,
+        "label": "Odsek 140",
+        "text": "Počet násobení M(n) = n3"
+      },
+      {
+        "id": "s141-1",
+        "position": 141,
+        "label": "Odsek 141",
+        "text": "Počet sčítaní S(n) = n2(n-1)"
+      },
+      {
+        "id": "s142-1",
+        "position": 142,
+        "label": "Odsek 142",
+        "text": "Strassenov algoritmus"
+      },
+      {
+        "id": "s143-1",
+        "position": 143,
+        "label": "Odsek 143",
+        "text": "Oproti štandardnému algoritmu násobenia matíc O(n3), má Strassenov alg. o niečo lepšiu asympt. časovú zložitosť, čo znamená že je rýchlejší pri veľkých maticiach"
+      },
+      {
+        "id": "s144-1",
+        "position": 144,
+        "label": "Odsek 144",
+        "text": "Dynamické programovanie"
+      },
+      {
+        "id": "s145-1",
+        "position": 145,
+        "label": "Odsek 145",
+        "text": "Rozdeľuj a panuj"
+      },
+      {
+        "id": "s146-1",
+        "position": 146,
+        "label": "Odsek 146",
+        "text": "Delí problémy na nezávislé podproblémy"
+      },
+      {
+        "id": "s147-1",
+        "position": 147,
+        "label": "Odsek 147",
+        "text": "Ak sú podproblémy závislé, vedie to veľkej ČVZ"
+      },
+      {
+        "id": "s148-1",
+        "position": 148,
+        "label": "Odsek 148",
+        "text": "Riešenie – uloženie už vypočítaných hodnôt do pamäte – memoizácia"
+      },
+      {
+        "id": "s149-1",
+        "position": 149,
+        "label": "Odsek 149",
+        "text": "Kombinačné číslo vyjadruje počet k-prvkových kombinácií z n-prvkovej množiny"
+      },
+      {
+        "id": "s150-1",
+        "position": 150,
+        "label": "Odsek 150",
+        "text": "Zhora nadol – rekurzívne"
+      },
+      {
+        "id": "s151-1",
+        "position": 151,
+        "label": "Odsek 151",
+        "text": "Problém sa rekurzívne delí na podproblémy menšieho rozsahu, až po rozsah, ktorý je možne triviálne riešiť"
+      },
+      {
+        "id": "s152-1",
+        "position": 152,
+        "label": "Odsek 152",
+        "text": "Všetky riešenia problému menších rozsahov sa ukladajú do tabuľky – memoizácia"
+      },
+      {
+        "id": "s153-1",
+        "position": 153,
+        "label": "Odsek 153",
+        "text": "Ak sa má rekurzívnym volaním riešiť taká inštancia problému, ktorá už bola riešená, riešenie je triviálne – údaj z tabuľky"
+      },
+      {
+        "id": "s154-1",
+        "position": 154,
+        "label": "Odsek 154",
+        "text": "Zdola nahor – nerekurzívne"
+      },
+      {
+        "id": "s155-1",
+        "position": 155,
+        "label": "Odsek 155",
+        "text": "Riešia sa inštancie problému od triviálneho malého rozsahu, výsledky sa ukladajú do tabuľky"
+      },
+      {
+        "id": "s156-1",
+        "position": 156,
+        "label": "Odsek 156",
+        "text": "Postupne sa zvyšuje rozsah problému a rieši sa s využitím riešení problémov menších rozsahov"
+      },
+      {
+        "id": "s157-1",
+        "position": 157,
+        "label": "Odsek 157",
+        "text": "Problém mincovka"
+      },
+      {
+        "id": "s158-1",
+        "position": 158,
+        "label": "Odsek 158",
+        "text": "Backtracking – prehľadávanie všetkých možností rekurzívne (prehľadávanie stromu možností do hĺbky)"
+      },
+      {
+        "id": "s159-1",
+        "position": 159,
+        "label": "Odsek 159",
+        "text": "Dynamické programovanie"
+      },
+      {
+        "id": "s160-1",
+        "position": 160,
+        "label": "Odsek 160",
+        "text": "zhora nadol"
+      },
+      {
+        "id": "s161-1",
+        "position": 161,
+        "label": "Odsek 161",
+        "text": "zdola nahor"
+      },
+      {
+        "id": "s162-1",
+        "position": 162,
+        "label": "Odsek 162",
+        "text": "Pažravý (greedy) algoritmus – aplikovanie pažravej stratégie pri rozhodovaní v miestach vetvenia stromu možností"
+      },
+      {
+        "id": "s163-1",
+        "position": 163,
+        "label": "Odsek 163",
+        "text": "Nájde: 6 = 4 + 1 + 1"
+      },
+      {
+        "id": "s164-1",
+        "position": 164,
+        "label": "Odsek 164",
+        "text": "Optimálne je: 6 = 3 + 3"
+      },
+      {
+        "id": "s165-1",
+        "position": 165,
+        "label": "Odsek 165",
+        "text": "n je suma, k počet minci"
+      },
+      {
+        "id": "s166-1",
+        "position": 166,
+        "label": "Odsek 166",
+        "text": "PA – O(n)"
+      },
+      {
+        "id": "s167-1",
+        "position": 167,
+        "label": "Odsek 167",
+        "text": "Prehľadávanie všetkých možností O(kn)"
+      },
+      {
+        "id": "s168-1",
+        "position": 168,
+        "label": "Odsek 168",
+        "text": "Problém batoha VZ"
+      },
+      {
+        "id": "s169-1",
+        "position": 169,
+        "label": "Odsek 169",
+        "text": "n je počet predmetov"
+      },
+      {
+        "id": "s170-1",
+        "position": 170,
+        "label": "Odsek 170",
+        "text": "ČVZ"
+      },
+      {
+        "id": "s171-1",
+        "position": 171,
+        "label": "Odsek 171",
+        "text": "Vyplnenie tabuľky B na zistenie najvyššej cesty: (n+1)(Hmax+1)"
+      },
+      {
+        "id": "s172-1",
+        "position": 172,
+        "label": "Odsek 172",
+        "text": "Zistenie predmetov vložených do batoha: n"
+      },
+      {
+        "id": "s173-1",
+        "position": 173,
+        "label": "Odsek 173",
+        "text": "T(n) = O(n Hmax)"
+      },
+      {
+        "id": "s174-1",
+        "position": 174,
+        "label": "Odsek 174",
+        "text": "PVZ"
+      },
+      {
+        "id": "s175-1",
+        "position": 175,
+        "label": "Odsek 175",
+        "text": "Veľkosť tabuľky B: (n+1)(Hmax+1)"
+      },
+      {
+        "id": "s176-1",
+        "position": 176,
+        "label": "Odsek 176",
+        "text": "S(n) = O(n Hmax)"
+      },
+      {
+        "id": "s177-1",
+        "position": 177,
+        "label": "Odsek 177",
+        "text": "Pažravé algoritmy a backtracking"
+      },
+      {
+        "id": "s178-1",
+        "position": 178,
+        "label": "Odsek 178",
+        "text": "Pažravý (greedy) algoritmus"
+      },
+      {
+        "id": "s179-1",
+        "position": 179,
+        "label": "Odsek 179",
+        "text": "Z viacerých možností sa vyberá lokálne najlepšia"
+      },
+      {
+        "id": "s180-1",
+        "position": 180,
+        "label": "Odsek 180",
+        "text": "Nie vždy vedie k optimálnemu riešeniu problému"
+      },
+      {
+        "id": "s181-1",
+        "position": 181,
+        "label": "Odsek 181",
+        "text": "Ak áno, čas je oveľa lepší ako pri prehľadávaní všetkých možností"
+      },
+      {
+        "id": "s182-1",
+        "position": 182,
+        "label": "Odsek 182",
+        "text": "VZ"
+      },
+      {
+        "id": "s183-1",
+        "position": 183,
+        "label": "Odsek 183",
+        "text": "PA typicky robí O(n) výberov pri riešení problému rozsahu n"
+      },
+      {
+        "id": "s184-1",
+        "position": 184,
+        "label": "Odsek 184",
+        "text": "Zložitosť je O(n O(výber(n)))"
+      },
+      {
+        "id": "s185-1",
+        "position": 185,
+        "label": "Odsek 185",
+        "text": "Minimálna kostra grafu"
+      },
+      {
+        "id": "s186-1",
+        "position": 186,
+        "label": "Odsek 186",
+        "text": "Kruskalov"
+      },
+      {
+        "id": "s187-1",
+        "position": 187,
+        "label": "Odsek 187",
+        "text": "Hodnoty ciest od nemenšieho k najväčšej (minimálna kostra)"
+      },
+      {
+        "id": "s188-1",
+        "position": 188,
+        "label": "Odsek 188",
+        "text": "ČVZ – závisí od implementácie grafu a komponentov súvislostí"
+      },
+      {
+        "id": "s189-1",
+        "position": 189,
+        "label": "Odsek 189",
+        "text": "Zoznam m hrán s najviac n komponentmi súvislostí"
+      },
+      {
+        "id": "s190-1",
+        "position": 190,
+        "label": "Odsek 190",
+        "text": "Usporiadanie hrán – O(m log m)"
+      },
+      {
+        "id": "s191-1",
+        "position": 191,
+        "label": "Odsek 191",
+        "text": "Inicializácia komponentov súvislostí pre všetky vrcholy – O(n)"
+      },
+      {
+        "id": "s192-1",
+        "position": 192,
+        "label": "Odsek 192",
+        "text": "Pridávanie hrán do kostry O(m.n)"
+      },
+      {
+        "id": "s193-1",
+        "position": 193,
+        "label": "Odsek 193",
+        "text": "Prímov"
+      },
+      {
+        "id": "s194-1",
+        "position": 194,
+        "label": "Odsek 194",
+        "text": "Začneš v ľubovoľnom vrchole a postupne pripájaš najlacnejšie hrany"
+      },
+      {
+        "id": "s195-1",
+        "position": 195,
+        "label": "Odsek 195",
+        "text": "No name"
+      },
+      {
+        "id": "s196-1",
+        "position": 196,
+        "label": "Odsek 196",
+        "text": "Odpájaš najdrahšie hrany"
+      },
+      {
+        "id": "s197-1",
+        "position": 197,
+        "label": "Odsek 197",
+        "text": "Nedeterministický algoritmus"
+      },
+      {
+        "id": "s198-1",
+        "position": 198,
+        "label": "Odsek 198",
+        "text": "Môže generovať pre jeden vstup viac možných výpočtov"
+      },
+      {
+        "id": "s199-1",
+        "position": 199,
+        "label": "Odsek 199",
+        "text": "Možné výpočty znázorňuje výpočtový strom, v ktorom cesta od koreňa k listu predstavuje jeden možný výpočet"
+      },
+      {
+        "id": "s200-1",
+        "position": 200,
+        "label": "Odsek 200",
+        "text": "Výpočtový strom"
+      },
+      {
+        "id": "s201-1",
+        "position": 201,
+        "label": "Odsek 201",
+        "text": "Dĺžka nedeterministického výpočtu – hĺbka stromu"
+      },
+      {
+        "id": "s202-1",
+        "position": 202,
+        "label": "Odsek 202",
+        "text": "Deterministický algoritmus – prehľadanie stromu"
+      },
+      {
+        "id": "s203-1",
+        "position": 203,
+        "label": "Odsek 203",
+        "text": "Backtracking"
+      },
+      {
+        "id": "s204-1",
+        "position": 204,
+        "label": "Odsek 204",
+        "text": "Systematicky simuluje všetky možné výpočty ned. alg."
+      },
+      {
+        "id": "s205-1",
+        "position": 205,
+        "label": "Odsek 205",
+        "text": "Ak existuje výpočet, nájde ho"
+      },
+      {
+        "id": "s206-1",
+        "position": 206,
+        "label": "Odsek 206",
+        "text": "VZ ned. alg. je hĺbka výpočtovej vetvy (dĺžka najdhšej vetvy)"
+      },
+      {
+        "id": "s207-1",
+        "position": 207,
+        "label": "Odsek 207",
+        "text": "VZ det. alg. je súčet výpočtových zložitostí všetkých možných výpočtov ned. alg. – exponenciálna"
+      },
+      {
+        "id": "s208-1",
+        "position": 208,
+        "label": "Odsek 208",
+        "text": "Triedy zložitosti"
+      },
+      {
+        "id": "s209-1",
+        "position": 209,
+        "label": "Odsek 209",
+        "text": "Trieda PTIME (P) je množina problémov, ktoré sa dajú riešiť det. alg. v polynomiálnom čase O(nkonšt)"
+      },
+      {
+        "id": "s210-1",
+        "position": 210,
+        "label": "Odsek 210",
+        "text": "Trieda NPTIME (NP) je množina problémov, ktoré sa dajú riešiť ned. alg. v polynomiálnom čase O(nkonšt)"
+      },
+      {
+        "id": "s211-1",
+        "position": 211,
+        "label": "Odsek 211",
+        "text": "Trieda NPC (NP-complete) je množina problémov, pre ktoré platí"
+      },
+      {
+        "id": "s212-1",
+        "position": 212,
+        "label": "Odsek 212",
+        "text": "Problém patrí do triedy NP"
+      },
+      {
+        "id": "s213-1",
+        "position": 213,
+        "label": "Odsek 213",
+        "text": "Problém‘ je redukovateľný v poly. čase na Problém"
+      },
+      {
+        "id": "s214-1",
+        "position": 214,
+        "label": "Odsek 214",
+        "text": "Čo je NP úloha"
+      },
+      {
+        "id": "s215-1",
+        "position": 215,
+        "label": "Odsek 215",
+        "text": "Úloha, ktorá sa dá riešiť ned. v polyn. čase"
+      },
+      {
+        "id": "s216-1",
+        "position": 216,
+        "label": "Odsek 216",
+        "text": "Hĺbka vyp. stromu závisí od vstupu polynomiálne"
+      },
+      {
+        "id": "s217-1",
+        "position": 217,
+        "label": "Odsek 217",
+        "text": "Každá vetva stromu – ned. výpočet – má poly. dĺžku"
+      },
+      {
+        "id": "s218-1",
+        "position": 218,
+        "label": "Odsek 218",
+        "text": "Ak existuje riešenie problému, vieme overiť jeho správnosť det. v poly. čase"
+      },
+      {
+        "id": "s219-1",
+        "position": 219,
+        "label": "Odsek 219",
+        "text": "Na overenie neexistujúceho riešenia treba prehľadať celý výpočtový strom – v exp. čase"
+      },
+      {
+        "id": "s220-1",
+        "position": 220,
+        "label": "Odsek 220",
+        "text": "Príklady"
+      },
+      {
+        "id": "s221-1",
+        "position": 221,
+        "label": "Odsek 221",
+        "text": "Vynásobte dve n-ciferné čísla – (P)"
+      },
+      {
+        "id": "s222-1",
+        "position": 222,
+        "label": "Odsek 222",
+        "text": "Šachový kôň – (NP)"
+      },
+      {
+        "id": "s223-1",
+        "position": 223,
+        "label": "Odsek 223",
+        "text": "Zisti či je boolovská formula v konjunktívnej normálovej forme splniteľná – (NPC)"
+      },
+      {
+        "id": "s224-1",
+        "position": 224,
+        "label": "Odsek 224",
+        "text": "Hanojské veže – (EXP)"
+      },
+      {
+        "id": "s225-1",
+        "position": 225,
+        "label": "Odsek 225",
+        "text": "Algoritmicky neriešiteľné problémy"
+      },
+      {
+        "id": "s226-1",
+        "position": 226,
+        "label": "Odsek 226",
+        "text": "Algoritmus je návod, ktorý pre každý vstup generuje konečný výpočet"
+      },
+      {
+        "id": "s227-1",
+        "position": 227,
+        "label": "Odsek 227",
+        "text": "Ak návod generuje pre nejaký vstup nekonečný výpočet, tak to nie je algoritmus"
+      },
+      {
+        "id": "s228-1",
+        "position": 228,
+        "label": "Odsek 228",
+        "text": "Algoritmicky neriešiteľné sú také problémy, na riešenie ktorých neexistuje algoritmus, t.j. nedajú sa vyriešiť v konečnom čase pre každý vstup"
+      },
+      {
+        "id": "s229-1",
+        "position": 229,
+        "label": "Odsek 229",
+        "text": "Rekurzívne vyčísliteľný a nevyčísliteľný jazyk"
+      },
+      {
+        "id": "s230-1",
+        "position": 230,
+        "label": "Odsek 230",
+        "text": "Rekurzívny jazyk – existuje Turingov stroj, ktorý ho rozpoznáva a zastaví sa pre každý vstup (teda príslušnosť slova do jazyka sa dá rozhodovať algoritmicky – v konečnom čase)."
+      },
+      {
+        "id": "s231-1",
+        "position": 231,
+        "label": "Odsek 231",
+        "text": "Rekurzívne vyčísliteľný jazyk – existuje Turingov stroj, ktorý ho rozpoznáva (nemusí sa zastaviť pre každý vstup)."
+      },
+      {
+        "id": "s232-1",
+        "position": 232,
+        "label": "Odsek 232",
+        "text": "Hierarchia algoritmicky neriešiteľných problémov"
+      },
+      {
+        "id": "s233-1",
+        "position": 233,
+        "label": "Odsek 233",
+        "text": "Zistiť, či sa výpočet daného Turingovho stroja na danom vstupnom slove zastaví alebo nie"
+      },
+      {
+        "id": "s234-1",
+        "position": 234,
+        "label": "Odsek 234",
+        "text": "Čiastočne rozhodnuteľný, výpočet je nekonečný v prípade zápornej odpovede"
+      },
+      {
+        "id": "s235-1",
+        "position": 235,
+        "label": "Odsek 235",
+        "text": "Zistiť, či sa výpočet daného Turingovho stroja zastaví pre každý vstup"
+      },
+      {
+        "id": "s236-1",
+        "position": 236,
+        "label": "Odsek 236",
+        "text": "Problém je úplne nerozhodnuteľný"
+      },
+      {
+        "id": "s237-1",
+        "position": 237,
+        "label": "Odsek 237",
+        "text": "Randomizované algoritmy"
+      },
+      {
+        "id": "s238-1",
+        "position": 238,
+        "label": "Odsek 238",
+        "text": "Determinizmus a nedeterminizmus"
+      },
+      {
+        "id": "s239-1",
+        "position": 239,
+        "label": "Odsek 239",
+        "text": "Determinizmus (určenosť) – predstava sveta založená na kauzalite (každá udalosť má svoju príčinu)"
+      },
+      {
+        "id": "s240-1",
+        "position": 240,
+        "label": "Odsek 240",
+        "text": "Nedeterminizmus (neurčenosť) – predstava sveta pripúšťajúca existenciu náhody"
+      },
+      {
+        "id": "s241-1",
+        "position": 241,
+        "label": "Odsek 241",
+        "text": "Náhoda"
+      },
+      {
+        "id": "s242-1",
+        "position": 242,
+        "label": "Odsek 242",
+        "text": "Jav označujeme ako náhodný, keď sa vyskytuje nepredvídateľne"
+      },
+      {
+        "id": "s243-1",
+        "position": 243,
+        "label": "Odsek 243",
+        "text": "Využitie náhody pri riešení problémov"
+      },
+      {
+        "id": "s244-1",
+        "position": 244,
+        "label": "Odsek 244",
+        "text": "Deterministický algoritmus – pre ľubovoľný daný vstup generuje vždy tú istú postupnosť krokov výpočtu"
+      },
+      {
+        "id": "s245-1",
+        "position": 245,
+        "label": "Odsek 245",
+        "text": "Randomizovaný algoritmus – pre jeden vstup môže generovať viac rôznych výpočtov, ktorý sa uskutoční, je vecou náhody."
+      },
+      {
+        "id": "s246-1",
+        "position": 246,
+        "label": "Odsek 246",
+        "text": "Rozdelenie podľa umiestnenia náhodnej voľby:"
+      },
+      {
+        "id": "s247-1",
+        "position": 247,
+        "label": "Odsek 247",
+        "text": "Algoritmus je v istých miestach nedeterministický – príklad randomizovaný QuickSort"
+      },
+      {
+        "id": "s248-1",
+        "position": 248,
+        "label": "Odsek 248",
+        "text": "Algoritmus na začiatku náhodne volí z množiny deterministických stratégií"
+      },
+      {
+        "id": "s249-1",
+        "position": 249,
+        "label": "Odsek 249",
+        "text": "Rozdelenie podľa typu chyby:"
+      },
+      {
+        "id": "s250-1",
+        "position": 250,
+        "label": "Odsek 250",
+        "text": "Las Vegas algoritmy – dajú správny výsledok"
+      },
+      {
+        "id": "s251-1",
+        "position": 251,
+        "label": "Odsek 251",
+        "text": "Monte Carlo – dajú správny výsledok s požadovanou pravdepodobnosťou"
+      }
+    ],
+    "topics": [
+      {
+        "id": "51529ee6-6a14-441f-92a4-c2fb14c1e578",
+        "name": "Výpočtová zložitosť algoritmov",
+        "subtopics": [
+          {
+            "id": "39b306de-a9d9-4617-b9af-5c9b2317f3cc",
+            "name": "Základy výpočtovej zložitosti",
+            "questions": [
+              {
+                "id": "1560e812-d4f2-47a3-a791-dda84a7109ba",
+                "kind": "CHOICE",
+                "prompt": "Čo vyjadruje časová výpočtová zložitosť algoritmu T(n)?",
+                "options": [
+                  "Najmenší počet krokov pre spracovanie vstupu veľkosti n",
+                  "Priemerný počet krokov pre spracovanie akéhokoľvek vstupu veľkosti n",
+                  "Najväčší počet krokov pre spracovanie akéhokoľvek vstupu veľkosti n",
+                  "Počet krokov pre spracovanie konkrétneho vstupu n"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "Najväčší počet krokov pre spracovanie akéhokoľvek vstupu veľkosti n",
+                "criteria": [],
+                "explanation": "T(n) definuje najhorší prípad – maximálny počet krokov zo všetkých vstupov veľkosti n, čo umožňuje objektívne porovnávať algoritmy.",
+                "sourceIds": [
+                  "s8-1",
+                  "s9-1"
+                ]
+              },
+              {
+                "id": "b3fad769-5096-4641-ad4c-a09b0ae6a64b",
+                "kind": "CHOICE",
+                "prompt": "Prečo potrebujeme efektívne algoritmy podľa textu?",
+                "options": [
+                  "Pretože rastúca výpočtová sila počítačov umožňuje rýchlejšie výpočty",
+                  "Pretože rastie objem dát, ktoré treba spracovať",
+                  "Pretože algoritmy sú čoraz komplikovanejšie",
+                  "Pretože súčasné počítače majú málo pamäte"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Pretože rastie objem dát, ktoré treba spracovať",
+                "criteria": [],
+                "explanation": "Rast dátového objemu vyžaduje algoritmy, ktoré dokážu spracovať veľké množstvo dát efektívne, inak rast výpočtovej sily samotnej nestačí.",
+                "sourceIds": [
+                  "s3-1"
+                ]
+              },
+              {
+                "id": "c877e225-197d-464b-970e-8fb909048843",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite pojem asymptotická horná hranica funkcie f(n).",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Asymptotická horná hranica funkcie f(n) znamená, že existujú kladné konštanty c a m také, že pre všetky n ≥ m platí f(n) ≤ c.g(n), teda f(n) je obmedzená funkcionalitou g(n) zhora pre dostatočne veľké n. Píšeme f(n) = O(g(n)).",
+                "criteria": [
+                  "popisuje existenciu kladných konštánt c a m pre veľké n",
+                  "zhoduje f(n) ≤ c·g(n) pre n ≥ m, definuje O-znamenie"
+                ],
+                "explanation": "Definícia asymptotickej hornej hranice (Big O) stanovuje, že rast funkcie f(n) je na dlhom horizonte viazaný zhora funkciou g(n) podľa daných kritérií.",
+                "sourceIds": [
+                  "s14-1",
+                  "s15-1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "924827a1-0200-4678-89d0-30f7c00053f4",
+            "name": "Porovnávanie a určenie zložitosti",
+            "questions": [
+              {
+                "id": "3c52923e-5a10-41af-8d3e-1e73498ebba5",
+                "kind": "CHOICE",
+                "prompt": "Ktorý z nasledujúcich spôsobov je experimentálny spôsob porovania dvoch algoritmov?",
+                "options": [
+                  "Spočítať najväčší počet krokov výpočtu na všetkých vstupoch",
+                  "Spustiť výpočet a zistiť, ktorý skončí skôr",
+                  "Určiť asymptotickú dolnú hranicu",
+                  "Vyhodnotiť priemerný počet krokov výpočtu"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Spustiť výpočet a zistiť, ktorý skončí skôr",
+                "criteria": [],
+                "explanation": "Pri experimentálnom spôsobe porovnávania algoritmov sa meria reálny čas alebo počet krokov počas vykonávania na konkrétnych vstupoch.",
+                "sourceIds": [
+                  "s5-1"
+                ]
+              },
+              {
+                "id": "f41d71dc-864a-4004-840d-e57f5eaf88da",
+                "kind": "CHOICE",
+                "prompt": "Ako sa počíta časová výpočtová zložitosť T(n) v prípade sekvencie príkazov P1; P2; ... ; Pk?",
+                "options": [
+                  "T(n) = max{TP1(n), TP2(n), ..., TPk(n)}",
+                  "T(n) = TP1(n) + TP2(n) + ... + TPk(n)",
+                  "T(n) = TP1(n) * TP2(n) * ... * TPk(n)",
+                  "T(n) = min{TP1(n), TP2(n), ..., TPk(n)}"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "T(n) = TP1(n) + TP2(n) + ... + TPk(n)",
+                "criteria": [],
+                "explanation": "Pre sekvenciu nezávislých príkazov sa časová zložitosť sčíta, pretože každý príkaz je vykonaný po sebe.",
+                "sourceIds": [
+                  "s23-1",
+                  "s24-1",
+                  "s25-1"
+                ]
+              },
+              {
+                "id": "75f0c71d-15a6-46ff-a51e-9b4bc291f133",
+                "kind": "OPEN",
+                "prompt": "Popíšte, ako sa určí časová zložitosť pri vetvení (if-then-else).",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Časová zložitosť pri vetvení sa určí ako súčet času vyhodnotenia podmienky plus maximum časov vykonania ľavej alebo pravej vetvy: T(n) = Tpodmienka(n) + max{TP1(n), TP2(n)}.",
+                "criteria": [
+                  "uvedie súčet času za podmienku a maximum vetiev",
+                  "vysvetlí použitie maxima, pretože vykonáva sa len jedna vetva"
+                ],
+                "explanation": "Pri vetve vykonávame podmienku vždy a realizuje sa iba jedna vetva (buď P1 alebo P2), preto sa berie maximum časov vetiev k podmienke.",
+                "sourceIds": [
+                  "s26-1",
+                  "s27-1",
+                  "s28-1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "15a872e8-1269-4aef-9c1e-4461aff6f87b",
+            "name": "Časová výpočtová zložitosť - definícia a základné vlastnosti",
+            "questions": [
+              {
+                "id": "2f8dc6aa-3a3c-4edb-b812-5cc2226a3ef0",
+                "kind": "CHOICE",
+                "prompt": "Čo vyjadruje časová výpočtová zložitosť algoritmu T(n)?",
+                "options": [
+                  "Maximálny počet krokov pri spracovaní najhoršieho vstupu veľkosti n",
+                  "Priemerný počet krokov počas spracovania všetkých vstupov veľkosti n",
+                  "Počet krokov počas jedného vybraného vstupu veľkosti n",
+                  "Minimálny počet krokov pri spracovaní vstupu veľkosti n"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Maximálny počet krokov pri spracovaní najhoršieho vstupu veľkosti n",
+                "criteria": [],
+                "explanation": "Časová zložitosť T(n) je definovaná ako maximum počtu krokov pre všetky vstupy veľkosti n, teda ide o najhorší možný prípad. (s8-1, s9-1)",
+                "sourceIds": [
+                  "s8-1",
+                  "s9-1"
+                ]
+              },
+              {
+                "id": "4a81e9b8-7b0d-4757-b168-71961b1a7645",
+                "kind": "CHOICE",
+                "prompt": "Ako sa definuje priemerná časová výpočtová zložitosť algoritmu?",
+                "options": [
+                  "Priemerný počet krokov spracovania všetkých vstupov veľkosti n",
+                  "Maximálny počet krokov spracovania najhoršieho vstupu veľkosti n",
+                  "Minimálny počet krokov spracovania vstupu veľkosti n",
+                  "Počet krokov pre najčastejší vstup veľkosti n"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Priemerný počet krokov spracovania všetkých vstupov veľkosti n",
+                "criteria": [],
+                "explanation": "Priemerná časová zložitosť vyjadruje očakávaný počet krokov na náhodnom vstupe veľkosti n a je daná ako priemer. (s12-1)",
+                "sourceIds": [
+                  "s12-1"
+                ]
+              },
+              {
+                "id": "f5b8e762-5950-4997-99df-3d7d3c47f2bf",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite vzťah medzi funkciami f(n), g(n) a asymptotickou hornou (O) a dolnou (Ω) hranicou.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Funkcia g(n) je asymptotickou hornou hranicou funkcie f(n), ak existujú pozitívne konštanty c, m také, že pre všetky n ≥ m platí f(n) ≤ c.g(n). Označuje sa f(n) = O(g(n)). Asymptotická dolná hranica Ω(g) znamená, že existujú kladné c, m také, že pre všetky n ≥ m platí f(n) ≥ c.g(n), označuje sa f(n) = Ω(g(n)).",
+                "criteria": [
+                  "Popis asymptotickej hornej hranice s existenciou konštánt c, m a nerovnosti",
+                  "Popis asymptotickej dolnej hranice s podobnou existenciou konštánt a opačnou nerovnosťou"
+                ],
+                "explanation": "Definícia O a Ω hraníc vyjadruje asymptotické správanie funkcie f v porovnaní s g, pričom horná hranica určuje strop a dolná hranica spodnú hranicu rastu funkcie. (s15-1, s16-1)",
+                "sourceIds": [
+                  "s15-1",
+                  "s16-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "af8ef63f-3a9e-4045-8f55-5a55e9d9cb34",
+        "name": "Pamäťová zložitosť algoritmov",
+        "subtopics": [
+          {
+            "id": "9f80bc65-f2b7-4da1-b7ff-78ae299d0368",
+            "name": "Definícia a význam",
+            "questions": [
+              {
+                "id": "65431f54-cd9a-4976-bf42-0c06d6dcf282",
+                "kind": "CHOICE",
+                "prompt": "Ako definujeme pamäťovú (priestorovú) výpočtovú zložitosť S(n) algoritmu?",
+                "options": [
+                  "Najmenšia veľkosť pamäte použitá pri spracovaní jednej inštancie",
+                  "Priemerná veľkosť pamäte použitá počas výpočtu",
+                  "Najväčšia veľkosť pamäte obsadenej pri spracovaní akéhokoľvek vstupu veľkosti n",
+                  "Počet pamäťových jednotiek na spracovanie vstupu n"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "Najväčšia veľkosť pamäte obsadenej pri spracovaní akéhokoľvek vstupu veľkosti n",
+                "criteria": [],
+                "explanation": "Analogicky k času sa pamäťová zložitosť definuje cez maximálne využitie pamäte počas výpočtu na najhorší vstup danej veľkosti.",
+                "sourceIds": [
+                  "s19-1",
+                  "s20-1",
+                  "s21-1"
+                ]
+              },
+              {
+                "id": "df8cb8bb-a305-463c-99f7-d8a46cf7db03",
+                "kind": "CHOICE",
+                "prompt": "Čo reprezentuje funkcia p(v) v súvislosti s pamäťovou zložitosťou?",
+                "options": [
+                  "Počet krokov na spracovanie vstupu v",
+                  "Veľkosť pamäte obsadenej pri spracovaní vstupu v",
+                  "Dĺžku vstupu v",
+                  "Priemerný čas spracovania vstupu v"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Veľkosť pamäte obsadenej pri spracovaní vstupu v",
+                "criteria": [],
+                "explanation": "p(v) vyjadruje konkrétnu veľkosť pamäte pri spracovaní daného vstupu, čo pomáha definovať celkovú pamäťovú zložitosť cez maximum týchto hodnôt.",
+                "sourceIds": [
+                  "s19-1"
+                ]
+              },
+              {
+                "id": "bc85d0b9-935e-443d-a95c-f3f018772f67",
+                "kind": "OPEN",
+                "prompt": "Prečo je dôležité poznať pamäťovú zložitosť algoritmu?",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Poznanie pamäťovej zložitosti pomáha odhadnúť požiadavky na pamäťové zdroje, rozhodovať o vhodnosti algoritmu pre veľké dáta alebo obmedzené prostredie a optimalizovať spracovanie.",
+                "criteria": [
+                  "uvedie význam odhadu pamäťových požiadaviek",
+                  "vzťahuje sa na praktické aspekty použitia algoritmov"
+                ],
+                "explanation": "Algoritmy s vysokou pamäťovou náročnosťou môžu byť neefektívne alebo nevykonateľné v praxi, pretože pamäť je často limitujúcim zdrojom.",
+                "sourceIds": [
+                  "s18-1",
+                  "s20-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a6b87d2e-6ac5-4625-ac8a-2bacbd36ac76",
+        "name": "Triedenie a príklady algoritmov",
+        "subtopics": [
+          {
+            "id": "7f38e0f2-c32c-4731-a040-209aec2c9c7e",
+            "name": "Základy triedenia",
+            "questions": [
+              {
+                "id": "6f9a5109-40ea-4e08-b8ff-6c272097e476",
+                "kind": "CHOICE",
+                "prompt": "Na čom môže byť založené triedenie podľa textu?",
+                "options": [
+                  "Na číslech, sekvenciách a súboroch",
+                  "Iba na číslach",
+                  "Na hodnotách z ľubovoľnej množiny s reláciou usporiadania",
+                  "Iba na textových reťazcoch"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "Na hodnotách z ľubovoľnej množiny s reláciou usporiadania",
+                "criteria": [],
+                "explanation": "Pre triedenie nie sú potrebné len čísla, ale akýkoľvek typ hodnôt, ktoré je možné usporiadať podľa definovanej relácie.",
+                "sourceIds": [
+                  "s34-1"
+                ]
+              },
+              {
+                "id": "756f33af-3c80-4f1d-a0d1-a118d3613edd",
+                "kind": "CHOICE",
+                "prompt": "Aké varianty bublinového triedenia sú uvedené v texte?",
+                "options": [
+                  "Maximom sa presúva dozadu, minimum sa presúva dopredu, pretriasanie",
+                  "Výmenou celých častí poľa, využitie pivotu, zreťazenie",
+                  "Rozdelenie poľa, rekurzia, zlučovanie",
+                  "Zoraďovanie podľa počtu a veľkosti porovnaní"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Maximom sa presúva dozadu, minimum sa presúva dopredu, pretriasanie",
+                "criteria": [],
+                "explanation": "Tieto varianty optimalizujú tradičné bublinové triedenie menením smeru porovnávania a cieľa posunu prvkov, čím znižujú počet porovnaní.",
+                "sourceIds": [
+                  "s39-1",
+                  "s40-1",
+                  "s41-1",
+                  "s43-1"
+                ]
+              },
+              {
+                "id": "0cd08996-866b-4441-90d5-95b683ce573a",
+                "kind": "OPEN",
+                "prompt": "Uveďte, aké dátové štruktúry môžu obsahovať triedenú postupnosť podľa textu.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Triedená postupnosť môže byť uložená v poli alebo v súbore.",
+                "criteria": [
+                  "uvádza pole ako možnosť uloženia",
+                  "uvádza súbor ako ďalšiu možnosť"
+                ],
+                "explanation": "Text explicitne hovorí o poli a súbore ako typických dátových štruktúrach na uloženie triedenej postupnosti.",
+                "sourceIds": [
+                  "s36-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c2f4acfc-ab64-46f4-9c1e-9fef553beb44",
+        "name": "Bublinové triedenie a inverzie",
+        "subtopics": [
+          {
+            "id": "11bad3dd-9364-4252-9008-f9f0350725ae",
+            "name": "Vlastnosti bublinového triedenia a inverzie",
+            "questions": [
+              {
+                "id": "91458ec2-73d7-4569-a108-882f1ae161d0",
+                "kind": "CHOICE",
+                "prompt": "Čo spôsobí ukončenie cyklu pri bublinovom triedení?",
+                "options": [
+                  "Nastane výmena prvkov",
+                  "Nastane početné opakovanie bez výmeny",
+                  "Žiadna výmena počas celého cyklu",
+                  "Prechod cez všetky prvky po indexe poslednej výmeny"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "Žiadna výmena počas celého cyklu",
+                "criteria": [],
+                "explanation": "Bublinové triedenie sleduje, či sa uskutočnila výmena; ak nie, cyklus sa ukončí ([s44-1]).",
+                "sourceIds": [
+                  "s44-1"
+                ]
+              },
+              {
+                "id": "55fae290-0c54-4d9f-840e-56c36dc2220a",
+                "kind": "CHOICE",
+                "prompt": "Čo sa deje so zložitosťou triedenia, ak zapamätávame si index poslednej výmeny?",
+                "options": [
+                  "Znižuje sa počet porovnaní",
+                  "Znižuje sa počet opakovaní po týchto indexoch",
+                  "Nemá vplyv na počet výmen",
+                  "Zvyšuje sa počet výmen"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "Nemá vplyv na počet výmen",
+                "criteria": [],
+                "explanation": "Zapamätanie indexu poslednej výmeny umožňuje kontrolovať porovnávania len do tohto indexu, avšak nemá vplyv na počet výmen ([s45-1],[s46-1]).",
+                "sourceIds": [
+                  "s45-1",
+                  "s46-1"
+                ]
+              },
+              {
+                "id": "26c45adc-ab11-4795-8635-50d0c7dfd24d",
+                "kind": "OPEN",
+                "prompt": "Definujte pojem inverzia v kontexte bublinového triedenia.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Inverzia je dvojica prvkov a[i], a[j], kde i < j a zároveň a[i] > a[j].",
+                "criteria": [
+                  "Správne definuje inverziu ako poradie prvkov v opačnom poradí oproti ich indexom",
+                  "Uvádza podmienky na indexy i a j a vzťah hodnôt a[i] a a[j]"
+                ],
+                "explanation": "Inverzia je dvojica prvkov a[i], a[j] taká, že i < j a zároveň a[i] > a[j] ([s48-1]).",
+                "sourceIds": [
+                  "s48-1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c8e1e1e7-35ad-425e-93db-e0b2ee34e2a4",
+            "name": "Počet výmen a inverzie v bublinovom triedení",
+            "questions": [
+              {
+                "id": "6615db9d-cacd-499b-9495-2343e70b142e",
+                "kind": "CHOICE",
+                "prompt": "Čo určuje počet výmen vykonaných bublinovým triedením?",
+                "options": [
+                  "Počet inverzií v pôvodnom poli",
+                  "Počet porovnaní prvkov",
+                  "Celkový počet prvkov v poli",
+                  "Veľkosť najväčšieho prvku v poli"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Počet inverzií v pôvodnom poli",
+                "criteria": [],
+                "explanation": "Počet výmen rovná počtu inverzií pretože každá výmena susedných prvkov odstráni jednu inverziu.",
+                "sourceIds": [
+                  "s47-1",
+                  "s50-1"
+                ]
+              },
+              {
+                "id": "a56f9841-b3c3-425c-88b4-0ab15cf5e0ea",
+                "kind": "CHOICE",
+                "prompt": "Čo sa stane s počtom inverzií, keď v bublinovom triedení vymeníme dve susedné položky?",
+                "options": [
+                  "Počet inverzií klesne o jedna",
+                  "Počet inverzií sa zvýši o jedna",
+                  "Počet inverzií sa nezmení",
+                  "Počet inverzií sa zdvojnásobí"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Počet inverzií klesne o jedna",
+                "criteria": [],
+                "explanation": "Výmena dvoch susedných prvkov zníži počet inverzií presne o jednu.",
+                "sourceIds": [
+                  "s49-1"
+                ]
+              },
+              {
+                "id": "529bbe38-329c-4580-b3ae-62f04a65a71a",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite, čo je inverzia v poli a aký je jej vzťah k bublinovému triedeniu.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Inverzia je dvojica prvkov a[i], a[j], kde i<j a zároveň a[i] > a[j]. Počet inverzií predstavuje, koľko porušení poradia je v poli. V bublinovom triedení sa počet výmen rovná počtu inverzií, pretože každá výmena odstráni jednu inverziu.",
+                "criteria": [
+                  "Definuje inverziu ako dvojicu prvkov a[i], a[j], kde i<j a a[i]>a[j]",
+                  "Popíše vzťah medzi počtom inverzií a počtom výmen v bublinovom triedení"
+                ],
+                "explanation": "Inverzia predstavuje nesprávny poradový prechod v poli a bublinové triedenie odstráni každú inverziu jednou výmenou.",
+                "sourceIds": [
+                  "s48-1",
+                  "s50-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "8ffc0fdb-59fa-479a-bc79-89a8ac47198e",
+        "name": "Počet výmen a inverzií",
+        "subtopics": [
+          {
+            "id": "f08ce2b1-5a2f-42d5-ae47-3acbe4f46bca",
+            "name": "Vzťah medzi výmenami a inverziami",
+            "questions": [
+              {
+                "id": "0c0e4776-34a8-4c89-8092-752a5df1910a",
+                "kind": "CHOICE",
+                "prompt": "Čo sa stane s počtom inverzií pri výmene dvoch susedných prvkov?",
+                "options": [
+                  "Zvýši sa o 1",
+                  "Zníži sa práve o 1",
+                  "Nemá vplyv",
+                  "Zníži sa o 2"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Zníži sa práve o 1",
+                "criteria": [],
+                "explanation": "Pri výmene dvoch susedných prvkov sa počet inverzií zmenší práve o jednu ([s49-1]).",
+                "sourceIds": [
+                  "s49-1"
+                ]
+              },
+              {
+                "id": "38c56193-8eda-496b-82fb-8498134c97d4",
+                "kind": "CHOICE",
+                "prompt": "Čo platí o počte výmen v bublinovom triedení?",
+                "options": [
+                  "Je väčší ako počet inverzií",
+                  "Je rovný počtu inverzií",
+                  "Je menší ako počet inverzií",
+                  "Nemá vzťah k počtu inverzií"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Je rovný počtu inverzií",
+                "criteria": [],
+                "explanation": "Počet výmen sa rovná počtu inverzií vo vstupnej postupnosti, lebo každá výmena odstráni jednu inverziu ([s50-1]).",
+                "sourceIds": [
+                  "s50-1"
+                ]
+              },
+              {
+                "id": "64850b56-9bb8-49ac-ae47-61d0e55ff9b4",
+                "kind": "OPEN",
+                "prompt": "Prečo je počet výmen v bublinovom triedení rovný počtu inverzií?",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Pretože každá výmena dvoch susedných prvkov odstraňuje práve jednu inverziu a bublinové triedenie pokračuje, kým sú stále inverzie, čím odstráni všetky inverzie výmenami.",
+                "criteria": [
+                  "Vysvetlí mechanizmus odstránenia jednej inverzie jednou výmenou",
+                  "Zdôrazní vlastnú definíciu výmeny a vzťah ku konvergencii triedenia"
+                ],
+                "explanation": "Každá výmena znižuje počet inverzií o 1, takže počet výmen sa rovná počtu inverzií pôvodného vstupu ([s49-1],[s50-1]).",
+                "sourceIds": [
+                  "s49-1",
+                  "s50-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "349d3f90-2a34-4742-8d15-07e1559e5faa",
+        "name": "Časová a pamäťová zložitosť",
+        "subtopics": [
+          {
+            "id": "b7f8a956-8a0b-4e0c-803e-0d3cf3c1765c",
+            "name": "Analýza zložitosti bublinového triedenia",
+            "questions": [
+              {
+                "id": "d4febdb5-2996-4d47-8802-0bac51608588",
+                "kind": "CHOICE",
+                "prompt": "Aká je časová výpočtová zložitosť bublinového triedenia v najhoršom prípade?",
+                "options": [
+                  "O(n)",
+                  "O(n log n)",
+                  "O(n²)",
+                  "O(log n)"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "O(n²)",
+                "criteria": [],
+                "explanation": "Najhorší prípad bublinového triedenia predstavuje časovú zložitosť O(n²) ([s51-1],[s52-1],[s53-1]).",
+                "sourceIds": [
+                  "s51-1",
+                  "s52-1",
+                  "s53-1"
+                ]
+              },
+              {
+                "id": "52a09228-5556-4721-b669-312ba2dbfb81",
+                "kind": "OPEN",
+                "prompt": "Ako sa vypočíta súčet prírastkov času T(n) pri bublinovom triedení?",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Súčet prírastkov je T(n) = 0 + 1 + ... + (n-1) = (n-1)*n/2, čo vedie na kvadratickú zložitosť.",
+                "criteria": [
+                  "Zapíše správny vzorec pre súčet aritmetickej postupnosti",
+                  "Vysvetlí vzťah medzi súčtom a časovou zložitosťou"
+                ],
+                "explanation": "Časová zložitosť sa počíta ako súčet 0 + 1 + ... + (n-1) = (n-1)*n/2 ([s53-1]).",
+                "sourceIds": [
+                  "s53-1"
+                ]
+              },
+              {
+                "id": "66bc47c5-cb0a-451a-8bd3-905f4a84850f",
+                "kind": "CHOICE",
+                "prompt": "Aká je pamäťová zložitosť triedenia zlučovaním (mergesort)?",
+                "options": [
+                  "O(n + log n)",
+                  "O(2n + log n)",
+                  "O(n²)",
+                  "O(log n)"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "O(2n + log n)",
+                "criteria": [],
+                "explanation": "Zlučovanie vyžaduje pomocnú pamäť veľkosti vstupnej postupnosti a zásobník veľkosti O(log n), spolu O(2n + log n) ([s92-1],[s93-1]).",
+                "sourceIds": [
+                  "s92-1",
+                  "s93-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "595e55dc-f7a2-41a9-9901-dcd3824d5aaa",
+        "name": "Quicksort",
+        "subtopics": [
+          {
+            "id": "83eb05ed-6133-459e-9089-da4e60eaf556",
+            "name": "Princíp a variácie Quicksortu",
+            "questions": [
+              {
+                "id": "980a97a8-fc6c-4225-9af7-46853da5af8a",
+                "kind": "CHOICE",
+                "prompt": "Aký princíp využíva algoritmus Quicksort?",
+                "options": [
+                  "Dynamické programovanie",
+                  "Rozdeľuj a panuj",
+                  "Žiadny špeciálny",
+                  "Heuristiku"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Rozdeľuj a panuj",
+                "criteria": [],
+                "explanation": "Quicksort používa princíp rozdeľuj a panuj, kde sa pole rozdelí podľa pivota a rekurzívne triedi ([s58-1],[s83-1]).",
+                "sourceIds": [
+                  "s58-1",
+                  "s83-1"
+                ]
+              },
+              {
+                "id": "57f18da8-fbc9-4e06-bfe7-ee59af2b6c65",
+                "kind": "CHOICE",
+                "prompt": "Ktorý z nasledujúcich nie je variant výberu pivota v Quicksorte?",
+                "options": [
+                  "Prvý prvok",
+                  "Prostredný prvok",
+                  "Náhodný prvok",
+                  "Posledný prvok (nie uvedený)"
+                ],
+                "correctIndex": 3,
+                "modelAnswer": "Posledný prvok (nie uvedený)",
+                "criteria": [],
+                "explanation": "V texte sú uvedené tri varianty výberu pivota: prvý prvok, prostredný a náhodný ([s60-1],[s61-1],[s62-1],[s63-1]).",
+                "sourceIds": [
+                  "s60-1",
+                  "s61-1",
+                  "s62-1",
+                  "s63-1"
+                ]
+              },
+              {
+                "id": "ff75cbc7-61e2-4245-b1fe-e35827f8d7cc",
+                "kind": "OPEN",
+                "prompt": "Popíšte, ako Quicksort rozdeľuje pole podľa pivota.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Quicksort rozdeľuje pole na časti menšie, rovné a väčšie ako pivot, napríklad < x | = x | > x, a potom rekurzívne triedi tieto časti.",
+                "criteria": [
+                  "Uvedie príklad delenia podľa pivota",
+                  "Popíše rekurzívny postup triedenia po rozdelení"
+                ],
+                "explanation": "Pole sa rozdeľuje podľa pivota napríklad na < x | = x | > x a tieto časti sa rekurzívne triedia ([s64-1],[s67-1],[s68-1]).",
+                "sourceIds": [
+                  "s64-1",
+                  "s67-1",
+                  "s68-1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "2eaad91c-f249-450d-bcd3-43d41d19f850",
+            "name": "Princíp a rozdelenie",
+            "questions": [
+              {
+                "id": "b325c7ee-e678-4160-98aa-c5bba2b84d99",
+                "kind": "CHOICE",
+                "prompt": "Aký princíp používa Quicksort pri triedení?",
+                "options": [
+                  "Rozdeľuj a panuj",
+                  "Dynamické programovanie",
+                  "Heuristické vyhľadávanie",
+                  "Grafové prehľadávanie"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Rozdeľuj a panuj",
+                "criteria": [],
+                "explanation": "Quicksort rozdeľuje pole podľa pivota a triedi časti samostatne podľa princípu rozdeľuj a panuj.",
+                "sourceIds": [
+                  "s54-1",
+                  "s58-1",
+                  "s68-1"
+                ]
+              },
+              {
+                "id": "4a2b3da1-06da-430c-98a4-ca051c8e0950",
+                "kind": "CHOICE",
+                "prompt": "Ktoré rozdelenie podľa pivota je správne pre Quicksort?",
+                "options": [
+                  "<x | x | ≥x",
+                  ">x | <x | =x",
+                  "≥x | =x | <x",
+                  "=x | >x | <x"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "<x | x | ≥x",
+                "criteria": [],
+                "explanation": "Quicksort delí pole na časti s prvkami menšími ako pivot, rovnými pivotu a väčšími alebo rovnými pivotu.",
+                "sourceIds": [
+                  "s65-1",
+                  "s71-1"
+                ]
+              },
+              {
+                "id": "cd121d40-8d8e-4f04-ae35-7a464ea3847c",
+                "kind": "OPEN",
+                "prompt": "Popíšte, ako Quicksort využíva pivot pri triedení a čo sa deje po rozdelení poľa.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Quicksort vyberie pivot (napr. prvý prvok) a rozdelí pole na časti, kde prvky sú menšie, rovné alebo väčšie ako pivot. Potom rekurzívne triedi tieto časti samostatne až kým nie sú utriedené.",
+                "criteria": [
+                  "Popíše výber a role pivotu",
+                  "Vysvetlí rekurzívne triedenie rozdelených častí poľa"
+                ],
+                "explanation": "Pivot slúži na rozdelenie poľa a rekurzívne spracovanie jednotlivých častí v Quicksorte.",
+                "sourceIds": [
+                  "s70-1",
+                  "s71-1",
+                  "s68-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "908a3e9f-71dd-48b4-8c41-49e5ba409766",
+        "name": "Haldové triedenie a haldy",
+        "subtopics": [
+          {
+            "id": "772bea77-4f62-4afe-bfa7-5924de1f1e7b",
+            "name": "Základy haldy a jej vlastnosti",
+            "questions": [
+              {
+                "id": "25889ecb-1537-4509-8f9a-3e0950daf905",
+                "kind": "CHOICE",
+                "prompt": "Aká je hlavná vlastnosť haldy používaná v haldovom triedení?",
+                "options": [
+                  "Koreň obsahuje minimum",
+                  "Koreň obsahuje maximum",
+                  "Všetky listy sú rovnako hlboké",
+                  "Halda je neusporiadaný strom"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Koreň obsahuje maximum",
+                "criteria": [],
+                "explanation": "Halda je binárny strom s vlastnosťou, že rodič je väčší alebo rovný potomkom, preto je maximum vždy v koreni.",
+                "sourceIds": [
+                  "s100-1",
+                  "s102-1",
+                  "s103-1",
+                  "s110-1"
+                ]
+              },
+              {
+                "id": "7aa65415-966c-4c7e-adaa-fce769e62a82",
+                "kind": "CHOICE",
+                "prompt": "Ako je implementovaná halda v poli a čo platí pre indexy rodiča a potomkov?",
+                "options": [
+                  "a[i] je rodič a[2i+1] a a[2i+2]",
+                  "a[i] je potomok a[2i+1] a a[2i+2]",
+                  "a[2i] je rodič a[i]",
+                  "a[i+1] je rodič a[2i]"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "a[i] je rodič a[2i+1] a a[2i+2]",
+                "criteria": [],
+                "explanation": "Halda sa ukladá v poli tak, že pre každý prvok a[i] platí, že jeho ľavý potomok je na pozícii 2i+1 a pravý potomok na 2i+2, ak existujú.",
+                "sourceIds": [
+                  "s105-1",
+                  "s106-1",
+                  "s107-1"
+                ]
+              },
+              {
+                "id": "a5edc05b-4be4-46d1-a41b-ee5313e474e5",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite, aký je celkový čas vytvorenia haldy a aká je jeho časová zložitosť.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Vytvorenie haldy zahŕňa upratanie poľa na čiastočne usporiadanú štruktúru, pričom časová zložitosť je O(n log n).",
+                "criteria": [
+                  "Uviesť, že vytvorenie haldy znamená usporiadanie poľa do haldy.",
+                  "Uviesť časovú zložitosť vytvorenia haldy ako O(n log n)."
+                ],
+                "explanation": "Vytvorenie haldy znamená usporiadanie prvkov tak, aby spĺňali vlastnosti haldy, čo trvá O(n log n) pri bežnej implementácii.",
+                "sourceIds": [
+                  "s111-1",
+                  "s100-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f2a5f818-6f19-4595-aee5-a2f750082099",
+        "name": "Metódy výberu maxima a minima",
+        "subtopics": [
+          {
+            "id": "08c786b6-ca66-48e3-bae7-3b32f8f51e8c",
+            "name": "Priamy výber maxima a minima",
+            "questions": [
+              {
+                "id": "425d58db-4976-4cad-ab24-c212c546ae4d",
+                "kind": "CHOICE",
+                "prompt": "Aká je časová zložitosť priameho výberu maxima z poľa o veľkosti n?",
+                "options": [
+                  "O(n2)",
+                  "O(n)",
+                  "O(log n)",
+                  "O(1)"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "O(n)",
+                "criteria": [],
+                "explanation": "Výber maxima prebieha prehľadaním všetkých prvkov poľa, takže trvá čas úmerný počtu prvkov, teda O(n).",
+                "sourceIds": [
+                  "s97-1",
+                  "s123-1"
+                ]
+              },
+              {
+                "id": "1b48f0e8-2196-4745-8c6f-63cbc09d3fff",
+                "kind": "CHOICE",
+                "prompt": "Prečo sa použije metóda \"rozdeľuj a panuj\" pri výbere maxima namiesto priameho prehľadávania?",
+                "options": [
+                  "Lepšia pamäťová zložitosť",
+                  "Rekurzívna implementácia umožňuje paralelizáciu",
+                  "Priamy spôsob nefunguje",
+                  "Vždy je časovo efektívnejšia"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Rekurzívna implementácia umožňuje paralelizáciu",
+                "criteria": [],
+                "explanation": "Rozdeľuj a panuj rozdeli problém na menšie podproblémy riešené rekurzívne, čo umožňuje efektívne spracovanie, napríklad paralelne.",
+                "sourceIds": [
+                  "s119-1",
+                  "s120-1",
+                  "s121-1"
+                ]
+              },
+              {
+                "id": "de4c0d93-08ba-417a-95e0-cd0b4ada07ac",
+                "kind": "OPEN",
+                "prompt": "Porovnajte počet porovnaní pri výbere druhého maxima metódou rozdeľuj a panuj a priamou metódou.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Priama metóda vyžaduje približne 2n – 3 porovnaní (O(n)), zatiaľ čo metóda rozdeľuj a panuj potrebuje asi 3/2 n – 2 porovnaní, teda menej.",
+                "criteria": [
+                  "Uviesť približné počty porovnaní pre obe metódy.",
+                  "Porovnať, ktorá metóda používa menej porovnaní."
+                ],
+                "explanation": "Priama metóda has T(n)=2n–3 porovnaní, metóda rozdeľuj a panuj T(n)=3/2 n – 2, čo znamená, že druhá je efektívnejšia z hľadiska počtu porovnaní.",
+                "sourceIds": [
+                  "s128-1",
+                  "s131-1",
+                  "s132-1",
+                  "s133-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "46fb1aa7-974a-4769-bc03-01bcc2f3d48c",
+        "name": "Rozdeľuj a panuj – algoritmické prístupy",
+        "subtopics": [
+          {
+            "id": "91ff7398-9023-4c8b-8e5b-75a586c5c137",
+            "name": "Obecný princíp a aplikácie",
+            "questions": [
+              {
+                "id": "2433df47-0a2c-4f09-820b-03e0ee7d59e0",
+                "kind": "CHOICE",
+                "prompt": "Aké sú tri fázy metódy rozdeľuj a panuj?",
+                "options": [
+                  "Divide, Conquer, Merge",
+                  "Split, Process, Join",
+                  "Divide, Solve, Conquer",
+                  "Input, Process, Output"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "Divide, Solve, Conquer",
+                "criteria": [],
+                "explanation": "V rozdeľuj a panuj najprv rozdelíme problém, následne vyriešime podproblémy a nakoniec skombinujeme riešenia.",
+                "sourceIds": [
+                  "s119-1",
+                  "s120-1"
+                ]
+              },
+              {
+                "id": "0cedfa35-c4a2-4ae8-9b5b-0801aec3e044",
+                "kind": "CHOICE",
+                "prompt": "Ktorý z nasledujúcich algoritmov patrí medzi aplikácie metódy rozdeľuj a panuj?",
+                "options": [
+                  "Insertion sort",
+                  "Quicksort",
+                  "Bubble sort",
+                  "Counting sort"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Quicksort",
+                "criteria": [],
+                "explanation": "Quicksort rozdeľuje pole na menšie časti, tie potom triedi samostatne a na konci kombinuje výsledky.",
+                "sourceIds": [
+                  "s137-1"
+                ]
+              },
+              {
+                "id": "1d706573-9a32-42b7-aed4-a113804cbb9a",
+                "kind": "OPEN",
+                "prompt": "Prečo má triedenie metódou rozdeľuj a panuj časovú zložitosť O(n log n), zatiaľ čo priame metódy majú zložitosť O(n2)?",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Pretože rozdeľuj a panuj rozdeľuje problém na podproblémy logaritmicky po veľkosti a každý krok spracuje lineárne, výsledkom čoho je O(n log n) oproti štvorcovej potrebe porovnaní pri priamych metódach.",
+                "criteria": [
+                  "Vysvetlenie delenia problému na menšie časti.",
+                  "Popis časovej zložitosti pre každú fázu a súčtu."
+                ],
+                "explanation": "Rekurzívne delenie na polovice (log n) a lineárne spracovanie každej úrovne (n) vedú k celkovej zložitosti O(n log n), čo je výrazne rýchlejšie než O(n2).",
+                "sourceIds": [
+                  "s134-1",
+                  "s138-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1fd58f70-5ec3-4a83-abdb-1f825bd9127a",
+        "name": "Dynamické programovanie a rekurzia",
+        "subtopics": [
+          {
+            "id": "e1d8d3c3-68b5-4fb3-b7f9-447258f0a584",
+            "name": "Metódy riešenia problémov",
+            "questions": [
+              {
+                "id": "c6683ac6-9f89-4a03-ae94-1e6ddb675af1",
+                "kind": "CHOICE",
+                "prompt": "Čo je základnou metódou dynamického programovania zhora nadol?",
+                "options": [
+                  "Rekurzívne delíme problém na podproblémy a ukladáme výsledky do pamäte",
+                  "Postupne riešime problémy od triviálneho po zložitejší",
+                  "Pažravý výber lokálne najlepšieho riešenia",
+                  "Prehľadávanie všetkých možností do hĺbky"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Rekurzívne delíme problém na podproblémy a ukladáme výsledky do pamäte",
+                "criteria": [],
+                "explanation": "Dynamické programovanie zhora nadol využíva rekurzívne rozdelenie problému na menšie podproblémy, pričom výsledky sa ukladajú do pamäte (memoizácia), aby sa zamedzilo opakovanému počítaniu rovnakých inštancií.",
+                "sourceIds": [
+                  "s146-1",
+                  "s148-1",
+                  "s150-1",
+                  "s151-1",
+                  "s152-1",
+                  "s153-1",
+                  "s160-1"
+                ]
+              },
+              {
+                "id": "1ff21642-60d8-4f83-b376-56b8f55bfe10",
+                "kind": "CHOICE",
+                "prompt": "Ako funguje riešenie problému zdola nahor v dynamickom programovaní?",
+                "options": [
+                  "Riešia sa malé podproblémy postupne do väčších a výsledky sa ukladajú do tabuľky",
+                  "Rieši sa iba jeden problém priamo bez delenia",
+                  "Používa sa len memoizácia bez tabuliek",
+                  "Vždy sa vyberá lokálne najlepšie riešenie"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Riešia sa malé podproblémy postupne do väčších a výsledky sa ukladajú do tabuľky",
+                "criteria": [],
+                "explanation": "Metóda zdola nahor rieši najprv najmenšie príklady problému a postupne z nich zvyšuje rozsah, pričom riešenia ukladá do tabuľky na použitie pri riešení väčších podproblémov.",
+                "sourceIds": [
+                  "s154-1",
+                  "s155-1",
+                  "s156-1",
+                  "s161-1"
+                ]
+              },
+              {
+                "id": "67a1597d-80df-434c-adcd-5fa1c4c36c56",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite, prečo je memoizácia efektívna pri riešení rekurzívnych podproblémov dynamického programovania.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Memoizácia ukladá výsledky už vyriešených podproblémov do pamäte tabuľky. Keď sa problém zopakuje, riešenie je priamo dostupné bez ďalšieho výpočtu, čím sa znižuje časová zložitosť.",
+                "criteria": [
+                  "vysvetliť ukladanie a opätovné použitie vyriešených výsledkov",
+                  "uviesť zníženie časovej zložitosti vďaka memoizácii"
+                ],
+                "explanation": "Memoizácia eliminuje opakované výpočty rovnakých podproblémov tým, že ich výsledky ukladá a pri ich ďalšom výskyte priamo použije, čo výrazne zlepšuje výkon algoritmu.",
+                "sourceIds": [
+                  "s148-1",
+                  "s152-1",
+                  "s153-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e39d6fc5-e119-477d-9cd6-9bbbfc901cd0",
+        "name": "Algoritmy a problémy",
+        "subtopics": [
+          {
+            "id": "5ecc20b5-bcf4-467f-ab8d-43c0ff4e2f85",
+            "name": "Minimálna kostra grafu a greedy algoritmy",
+            "questions": [
+              {
+                "id": "b4ca7cda-b7ce-470f-9a48-d3e0c7d9a690",
+                "kind": "CHOICE",
+                "prompt": "Čo je princíp greedy (pažravého) algoritmu?",
+                "options": [
+                  "Na každom rozhodnutom kroku vyberá lokálne najlepšiu možnosť",
+                  "Preskúma všetky možné riešenia a vyberie optimálne",
+                  "Rozdelí problém na nezávislé podproblémy",
+                  "Ukladá všetky medzivýsledky pre budúce použitie"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Na každom rozhodnutom kroku vyberá lokálne najlepšiu možnosť",
+                "criteria": [],
+                "explanation": "Pažravé algoritmy robia lokálne optimálne rozhodnutia bez spätného sledovania alebo uloženia viacerých možností, čo môže, ale nemusí viesť k celkovému optimálnemu riešeniu.",
+                "sourceIds": [
+                  "s162-1",
+                  "s178-1",
+                  "s179-1"
+                ]
+              },
+              {
+                "id": "9183932a-e757-467d-926e-7a0bca318897",
+                "kind": "CHOICE",
+                "prompt": "Ktorá z nasledujúcich vlastností neplatí pre greedy algoritmus?",
+                "options": [
+                  "Vždy nájde optimálne riešenie",
+                  "Je časovo efektívnejší ako prehľadávanie všetkých možností",
+                  "Vyberá lokálne najlepšiu možnosť",
+                  "Používa sa pri problémoch, kde takéto rozhodovanie dáva dobré výsledky"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Vždy nájde optimálne riešenie",
+                "criteria": [],
+                "explanation": "Greedy metóda je rýchla a často efektívna, ale negarantuje optimálne riešenie, pretože rozhodnutia sú lokálne a bez pohľadu do budúcnosti.",
+                "sourceIds": [
+                  "s180-1",
+                  "s181-1"
+                ]
+              },
+              {
+                "id": "9a310ce7-2730-41f1-abfc-5299e4164758",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite, prečo sú greedy algoritmy často rýchlejšie než prehľadávanie všetkých možností.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Greedy algoritmy robia iba lokálne rozhodnutia bez skúmania všetkých možností, takže časová zložitosť je nižšia, pretože neprechádzajú všetky cesty riešenia problému.",
+                "criteria": [
+                  "vysvetliť lokálne rozhodovanie bez prehľadania všetkých možností",
+                  "uviesť súvislosť s časovou zložitosťou"
+                ],
+                "explanation": "Prehľadávanie všetkých možností môže byť exponenciálne časovo náročné, zatiaľ čo greedy algoritmy vyberajú vždy jedno najlepšie rozhodnutie rýchlo, čím výrazne šetria čas.",
+                "sourceIds": [
+                  "s177-1",
+                  "s181-1",
+                  "s183-1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "2f08e344-699b-4325-9348-d7580f6022df",
+            "name": "Problém mincovky a jeho riešenie",
+            "questions": [
+              {
+                "id": "68337b99-a18a-4d02-853f-57595d6f7021",
+                "kind": "CHOICE",
+                "prompt": "Čo vyjadruje kombinatorické číslo v kontexte problému mincovky?",
+                "options": [
+                  "Počet k-prvkových kombinácií z n-prvkovej množiny",
+                  "Počet spôsobov, ako zaplatiť určitú sumu",
+                  "Časovú zložitosť algoritmu",
+                  "Maximálnu možnú sumu"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Počet k-prvkových kombinácií z n-prvkovej množiny",
+                "criteria": [],
+                "explanation": "Kombinačné číslo určuje, koľkými spôsobmi sa dá vybrať určitý počet prvkov z väčšej množiny, čo je základné pre počítanie možností v probléme mincovky.",
+                "sourceIds": [
+                  "s149-1"
+                ]
+              },
+              {
+                "id": "8e02382b-57ed-421d-a72c-ca0af12e6a68",
+                "kind": "CHOICE",
+                "prompt": "Aký je rozdiel medzi řešením problému mincovky greedy algoritmom a dynamickým programovaním?",
+                "options": [
+                  "Greedy algoritmus vyberie lokálne najlepšiu mincu, dynamické programovanie nájde optimálne riešenie",
+                  "Dynamické programovanie je rýchlejšie než greedy",
+                  "Greedy algoritmus vždy nájde optimálne riešenie, dynamické programovanie nie",
+                  "Dynamické programovanie neukladá medzivýsledky"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Greedy algoritmus vyberie lokálne najlepšiu mincu, dynamické programovanie nájde optimálne riešenie",
+                "criteria": [],
+                "explanation": "Greedy rieši problém s dôrazom na najlepšiu aktuálnu voľbu, čo nemusí viesť k celkovému optimálnemu výsledku (napr. 6 = 4+1+1 vs. 3+3 optimálne). Dynamické programovanie skúma všetky kombinácie s uložením výsledkov pre optimálne riešenie.",
+                "sourceIds": [
+                  "s163-1",
+                  "s164-1",
+                  "s157-1",
+                  "s159-1"
+                ]
+              },
+              {
+                "id": "7270d7e2-be1e-4f38-acc1-a5483c0d80d2",
+                "kind": "OPEN",
+                "prompt": "Stručne popíšte, ako dynamické programovanie rieši problém mincovky.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Dynamické programovanie rozdelí problém na menšie podproblémy (s menšími sumami), ktoré rieši a ukladá ich výsledky do tabuľky, aby ich mohol znova použiť a vytvoriť optimálnu kombináciu mincí.",
+                "criteria": [
+                  "uviesť rozklad problému na menšie časti",
+                  "popísať ukladanie výsledkov a ich opätovné využitie"
+                ],
+                "explanation": "Týmto prístupom sa zamedzí opakované výpočty a zabezpečí sa nájdenie optimálneho počtu mincí na danú sumu.",
+                "sourceIds": [
+                  "s148-1",
+                  "s152-1",
+                  "s157-1",
+                  "s159-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12d52422-2c89-45c2-b287-e43cd3a88733",
+        "name": "Nedeterministické a deterministické algoritmy",
+        "subtopics": [
+          {
+            "id": "c7fb5353-5e80-4980-8c1a-e5b89c2ca848",
+            "name": "Nedeterministické algoritmy a výpočtový strom",
+            "questions": [
+              {
+                "id": "1142df68-da13-4b57-867a-b1510d6cbdd0",
+                "kind": "CHOICE",
+                "prompt": "Čo znázorňuje výpočtový strom nedeterministického algoritmu?",
+                "options": [
+                  "Viacero nezávislých algoritmov",
+                  "Cestu od koreňa k listu predstavujúcu jeden možný výpočet",
+                  "Zoznam všetkých vstupov",
+                  "Sekvenciu deterministických krokov"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Cestu od koreňa k listu predstavujúcu jeden možný výpočet",
+                "criteria": [],
+                "explanation": "Výpočtový strom nedeterministického algoritmu má vetvy predstavujúce rôzne možnosti výpočtu. Každá cesta od koreňa k listu je jeden možný výpočet.",
+                "sourceIds": [
+                  "s199-1",
+                  "s200-1"
+                ]
+              },
+              {
+                "id": "bdbb3545-d924-42a6-b12b-ed9c0d9adf3f",
+                "kind": "CHOICE",
+                "prompt": "Čo znamená, že nedeterministický algoritmus môže generovať viac možných výpočtov pre jeden vstup?",
+                "options": [
+                  "Nevie pracovať so vstupom",
+                  "Existuje viac možných postupov, ako dospieť k výsledku",
+                  "Výpočet nikdy nekončí",
+                  "Výstup je vždy rovnaký"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Existuje viac možných postupov, ako dospieť k výsledku",
+                "criteria": [],
+                "explanation": "Nedeterministický algoritmus nemá pevný postup, ale umožňuje viaceré výpočtové vetvy pre rovnaký vstup.",
+                "sourceIds": [
+                  "s197-1",
+                  "s198-1"
+                ]
+              },
+              {
+                "id": "24ae196e-168b-4998-9c03-feef71ea3bd3",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite, ako súvisí hĺbka výpočtovej vetvy s dĺžkou nedeterministického výpočtu.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Hĺbka výpočtovej vetvy v strome nedeterministického algoritmu predstavuje dĺžku nedeterministického výpočtu, teda počet krokov potrebných na dosiahnutie listu (výsledku).",
+                "criteria": [
+                  "Definovať hĺbku vetvy výpočtového stromu",
+                  "Spojiť hĺbku s dĺžkou výpočtu v nedeterministickom algoritme"
+                ],
+                "explanation": "Dĺžka nedeterministického výpočtu je určená hĺbkou jeho výpočtovej vetvy, čo predstavuje počet krokov na ceste k výsledku.",
+                "sourceIds": [
+                  "s201-1",
+                  "s206-1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "f4122444-90df-4313-9b5c-bc356053e93e",
+            "name": "Deterministické algoritmy a backtracking",
+            "questions": [
+              {
+                "id": "14e087d8-80bc-4bed-bad5-6eb1b1684f0d",
+                "kind": "CHOICE",
+                "prompt": "Čo je backtracking v kontexte prehľadávania výpočtového stromu?",
+                "options": [
+                  "Metóda hádzania mincí",
+                  "Systematická simulácia všetkých možných výpočtov nedeterministického algoritmu",
+                  "Náhodný výber vetvy",
+                  "Metóda optimalizácie pamäti"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Systematická simulácia všetkých možných výpočtov nedeterministického algoritmu",
+                "criteria": [],
+                "explanation": "Backtracking prehľadáva všetky možnosti výpočtového stromu, simulujúc nedeterministický algoritmus deterministicky.",
+                "sourceIds": [
+                  "s202-1",
+                  "s203-1",
+                  "s204-1"
+                ]
+              },
+              {
+                "id": "ffe5a0ac-a0b9-41fc-be88-a002888598f3",
+                "kind": "CHOICE",
+                "prompt": "Aká je časová zložitosť deterministického algoritmu, ktorý simuluje nedeterministický pomocou backtrackingu?",
+                "options": [
+                  "Konštantná",
+                  "Polynomiálna",
+                  "Exponenciálna",
+                  "Logaritmická"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "Exponenciálna",
+                "criteria": [],
+                "explanation": "Backtracking prehľadáva celý výpočtový strom, ktorého počet vetiev rastie exponenciálne s veľkosťou vstupu.",
+                "sourceIds": [
+                  "s207-1"
+                ]
+              },
+              {
+                "id": "b7e26cf8-9b4b-46ed-94b3-d293838049e2",
+                "kind": "OPEN",
+                "prompt": "Prečo backtracking nájde riešenie nedeterministického problému, ak riešenie existuje?",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Backtracking systematicky simuluje všetky možné výpočty nedeterministického algoritmu, takže ak existuje riešenie, určite ho nájde prehľadaním zodpovedajúcej vetvy.",
+                "criteria": [
+                  "Vysvetliť systematickú simuláciu všetkých možností",
+                  "Dôvod nájdenia riešenia, ak existuje"
+                ],
+                "explanation": "Backtracking prehľadá všetky možnosti, takže nesmie vynechať žiadnu cestu vedúcu k riešeniu.",
+                "sourceIds": [
+                  "s204-1",
+                  "s205-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "113a2705-21cb-45b7-953f-7028f19efb67",
+        "name": "Triedy zložitosti a algoritmická riešiteľnosť",
+        "subtopics": [
+          {
+            "id": "ccadec83-43c8-4224-ac8e-a689c2289a1d",
+            "name": "Základné triedy zložitosti",
+            "questions": [
+              {
+                "id": "9cfbb4b2-7f31-45db-8977-6d91ef646e98",
+                "kind": "CHOICE",
+                "prompt": "Čo definuje triedu P (PTIME)?",
+                "options": [
+                  "Problémy riešiteľné nedeterministicky v polynomiálnom čase",
+                  "Problémy riešiteľné deterministicky v polynomiálnom čase",
+                  "Problémy s exponenciálnou zložitosťou",
+                  "Problémy neriešiteľné algoritmicky"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Problémy riešiteľné deterministicky v polynomiálnom čase",
+                "criteria": [],
+                "explanation": "P trieda sú problémy efektívne riešiteľné deterministicky v polynomiálnom čase.",
+                "sourceIds": [
+                  "s209-1"
+                ]
+              },
+              {
+                "id": "c70d4562-4251-4bfd-835a-f1f53b20540a",
+                "kind": "CHOICE",
+                "prompt": "Čo charakterizuje triedu NP (NPTIME)?",
+                "options": [
+                  "Problémy riešiteľné deterministicky v exponenciálnom čase",
+                  "Problémy, ktoré sa dajú riešiť nedeterministickým algoritmom v polynomiálnom čase",
+                  "Problémy neriešiteľné v polynomiálnom čase",
+                  "Problémy, ktoré sú vždy ľahké"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Problémy, ktoré sa dajú riešiť nedeterministickým algoritmom v polynomiálnom čase",
+                "criteria": [],
+                "explanation": "NP je trieda problémov riešiteľných efektívne nedeterministicky.",
+                "sourceIds": [
+                  "s210-1"
+                ]
+              },
+              {
+                "id": "4bb44c08-41b6-42d6-8321-7ca6b2c47b98",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite pojem NP-úplný (NPC) problém.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "NP-úplný problém je problém, ktorý patrí do triedy NP a zároveň na ktorý sa dajú v polynomiálnom čase redukovať všetky ostatné problémy z NP, teda je to najťažší problém v NP.",
+                "criteria": [
+                  "Popísať členstvo v NP",
+                  "Popísať redukovateľnosť ostatných NP problémov na tento problém"
+                ],
+                "explanation": "NP-úplné problémy sú kľúčové pre štúdium zložitosti, predstavujú najťažšie problémy v NP triede.",
+                "sourceIds": [
+                  "s211-1",
+                  "s212-1",
+                  "s213-1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "35d3578a-0d54-4a3f-9351-2b746e05124b",
+            "name": "Príklady problémov a algoritmická neriešiteľnosť",
+            "questions": [
+              {
+                "id": "a895341a-32bb-47f9-84bf-e64e685c2466",
+                "kind": "CHOICE",
+                "prompt": "Do ktorej triedy patrí problém vynásobenia dvoch n-ciferných čísel?",
+                "options": [
+                  "P",
+                  "NP",
+                  "NPC",
+                  "EXP"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "P",
+                "criteria": [],
+                "explanation": "Vynásobenie je efektívne riešiteľný problém, združený do triedy P.",
+                "sourceIds": [
+                  "s221-1"
+                ]
+              },
+              {
+                "id": "0cd6a57f-db0f-4cb0-9c7e-d9860320d5b2",
+                "kind": "CHOICE",
+                "prompt": "Ktorý z uvedených problémov patrí do NP triedy?",
+                "options": [
+                  "Vynásobenie dvoch čísel",
+                  "Šachový kôň",
+                  "Splniteľnosť boolovskej formule (SAT)",
+                  "Hanojské veže"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Šachový kôň",
+                "criteria": [],
+                "explanation": "Šachový kôň je príklad NP problému, ktorý nedeterministický algoritmus rieši v poly. čase.",
+                "sourceIds": [
+                  "s222-1"
+                ]
+              },
+              {
+                "id": "22cd927f-8e1c-4d7a-b0cf-f2f1a372e875",
+                "kind": "OPEN",
+                "prompt": "Prečo sú algoritmicky neriešiteľné problémy významné? Uveďte vlastnosti týchto problémov.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Algoritmicky neriešiteľné problémy sú také, pre ktoré neexistuje algoritmus, ktorý by ich dokázal vyriešiť v konečnom čase pre každý vstup. To znamená, že nie je možné automaticky rozhodnúť odpoveď pre všetky prípady.",
+                "criteria": [
+                  "Definovať algoritmickú neriešiteľnosť",
+                  "Zdôrazniť nemožnosť riešenia v konečnom čase pre každý vstup"
+                ],
+                "explanation": "Tieto problémy sú dôležité pre pochopenie limitov algoritmickej riešiteľnosti a sú základom teórie výpočtov.",
+                "sourceIds": [
+                  "s225-1",
+                  "s228-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f8c0c632-a58b-4e1f-97d4-a9e104697e07",
+        "name": "Jazyky a nerozhodnuteľné problémy",
+        "subtopics": [
+          {
+            "id": "42bfdf7f-35f4-46db-b851-2574640f21d2",
+            "name": "Rekurzívne a rekurzívne vyčísliteľné jazyky",
+            "questions": [
+              {
+                "id": "9995337b-554e-48c4-b1c9-bebc558b9b72",
+                "kind": "CHOICE",
+                "prompt": "Čo charakterizuje rekurzívny jazyk?",
+                "options": [
+                  "Turingov stroj sa nikdy nezastaví",
+                  "Existuje Turingov stroj, ktorý rozpozná slová a vždy zastaví pre každý vstup",
+                  "Rekurzívny jazyk nemá algoritmus",
+                  "Rozhoduje sa náhodne"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Existuje Turingov stroj, ktorý rozpozná slová a vždy zastaví pre každý vstup",
+                "criteria": [],
+                "explanation": "Rekurzívne jazyky sa dajú rozhodnúť algoritmicky, Turingov stroj pre ne vždy skončí.",
+                "sourceIds": [
+                  "s230-1"
+                ]
+              },
+              {
+                "id": "8bfe68d6-85fd-495c-b378-7c4ac38cb6fb",
+                "kind": "CHOICE",
+                "prompt": "Čo znamená, že jazyk je rekurzívne vyčísliteľný?",
+                "options": [
+                  "Turingov stroj ho nikdy nerozpozná",
+                  "Turingov stroj ho rozpoznáva, ale nemusí sa zastaviť pre každý vstup",
+                  "Všetky jeho slová sú dlhé",
+                  "Je algoritmicky neriešiteľný"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Turingov stroj ho rozpoznáva, ale nemusí sa zastaviť pre každý vstup",
+                "criteria": [],
+                "explanation": "Pre tieto jazyky stroj nemusí skončiť pre vstupy, ktoré do jazyka nepatria.",
+                "sourceIds": [
+                  "s231-1"
+                ]
+              },
+              {
+                "id": "74407158-fb8a-44d4-b0b8-005b2222376b",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite rozdiel medzi rekurzívnym a rekurzívne vyčísliteľným jazykom.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Rekurzívny jazyk je rozpoznávaný Turingovým strojom, ktorý sa vždy zastaví pre každý vstup a teda rozhoduje o príslušnosti v konečnom čase. Rekurzívne vyčísliteľný jazyk je taký, kde existuje Turingov stroj rozpoznávajúci jazyk, ale nemusí sa zastaviť, ak vstup do jazyka nepatrí.",
+                "criteria": [
+                  "Definovať zastavenie stroja pre každý vstup u rekurzívnych jazykov",
+                  "Vysvetliť neukončenie pri vyčísliteľných jazykoch"
+                ],
+                "explanation": "Kľúčový rozdiel je v konečnosti rozhodnutia pre všetky vstupy.",
+                "sourceIds": [
+                  "s230-1",
+                  "s231-1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "564dba12-3a1b-4f29-adb1-33820b8f4124",
+            "name": "Problémy nerozhodnuteľnosti a hierarchia",
+            "questions": [
+              {
+                "id": "e6f29891-aaf7-449e-8352-ce92ebb0185d",
+                "kind": "CHOICE",
+                "prompt": "Aký problém je čiastočne rozhodnuteľný, kde výpočet je nekonečný v prípade zápornej odpovede?",
+                "options": [
+                  "Zistiť, či sa Turingov stroj zastaví na danom vstupe",
+                  "Zistiť, či sa výpočet zastaví pre každý vstup",
+                  "Vynásobenie čísel",
+                  "Splniteľnosť boolovskej formule"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Zistiť, či sa Turingov stroj zastaví na danom vstupe",
+                "criteria": [],
+                "explanation": "Toto je známy zastavovací problém, ktorý je čiastočne rozhodnuteľný.",
+                "sourceIds": [
+                  "s233-1",
+                  "s234-1"
+                ]
+              },
+              {
+                "id": "a37de32d-9523-4a3b-b114-76ff04f6c0c2",
+                "kind": "CHOICE",
+                "prompt": "Čo znamená, ak je problém úplne nerozhodnuteľný?",
+                "options": [
+                  "Existuje algoritmus, ktorý ho rieši za polynomiálny čas",
+                  "Neexistuje algoritmus riešiaci problém pre všetky vstupy",
+                  "Je veľmi jednoduchý",
+                  "Je riešiteľný deterministicky"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Neexistuje algoritmus riešiaci problém pre všetky vstupy",
+                "criteria": [],
+                "explanation": "Je to kategória problémov, ktoré sú mimo dosahu algoritmického riešenia.",
+                "sourceIds": [
+                  "s236-1"
+                ]
+              },
+              {
+                "id": "27b37911-5eb2-481d-801c-9df534e3e17c",
+                "kind": "OPEN",
+                "prompt": "Popíšte hierarchiu algoritmicky neriešiteľných problémov a uveďte príklad.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Hierarchia algoritmicky neriešiteľných problémov zahŕňa rôzne stupne nerozhodnuteľnosti; napríklad problém zastavenia pre daný vstup je čiastočne rozhodnuteľný, zatiaľ čo otázka, či sa zastaví pre všetky vstupy, je úplne nerozhodnuteľná.",
+                "criteria": [
+                  "Popísať rozdielne úrovne nerozhodnuteľnosti",
+                  "Uviesť príklady z textu"
+                ],
+                "explanation": "Táto hierarchia ukazuje rôzne zložistné hladiny neexistencie riešenia algoritmom.",
+                "sourceIds": [
+                  "s232-1",
+                  "s233-1",
+                  "s235-1",
+                  "s236-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "15d5f326-e617-4e57-a852-cfd0279d5068",
+        "name": "Determinismus a nedeterminismus",
+        "subtopics": [
+          {
+            "id": "18e39df2-efdc-41bf-aa41-f407f7f1697b",
+            "name": "Základy determinismu a náhody",
+            "questions": [
+              {
+                "id": "7a9e7de4-227c-4c26-9665-ad58f4129c6b",
+                "kind": "CHOICE",
+                "prompt": "Čo vyjadruje pojem determinizmus v kontexte sveta?",
+                "options": [
+                  "Existenciu kauzality, kde každá udalosť má príčinu",
+                  "Náhodný výskyt udalostí bez príčiny",
+                  "Možnosť voľby medzi viacerými príčinami",
+                  "Prítomnosť náhodných faktorov v prírode"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Existenciu kauzality, kde každá udalosť má príčinu",
+                "criteria": [],
+                "explanation": "Determinizmus znamená, že udalosti nie sú náhodné, ale sú výsledkom určitých príčin.",
+                "sourceIds": [
+                  "s239-1"
+                ]
+              },
+              {
+                "id": "dd1b97dc-bb75-4589-b2c9-d00ad2f0555c",
+                "kind": "CHOICE",
+                "prompt": "Čo charakterizuje nedeterminizmus?",
+                "options": [
+                  "Existencia náhody vo svete",
+                  "Kauzalitu všetkých javov",
+                  "Predvídateľnosť všetkých udalostí",
+                  "Deterministický beh algoritmov"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Existencia náhody vo svete",
+                "criteria": [],
+                "explanation": "Nedeterminizmus znamená, že svet môže obsahovať nepredvídateľné alebo náhodné udalosti.",
+                "sourceIds": [
+                  "s240-1"
+                ]
+              },
+              {
+                "id": "41ce0d9b-dcfc-4f8a-a180-24cf428e1189",
+                "kind": "OPEN",
+                "prompt": "Definujte pojem náhoda podľa študijného materiálu.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Náhoda sa označuje ako jav, ktorý sa vyskytuje nepredvídateľne, teda nie je možné ho s istotou dopredu určiť.",
+                "criteria": [
+                  "Uvedie, že náhoda je nepredvídateľný jav",
+                  "Vysvetlí, že náhoda predstavuje neurčitosť výskytu javu"
+                ],
+                "explanation": "Náhoda znamená, že daný jav nemožno predpovedať s istotou a jeho výskyt nie je deterministický.",
+                "sourceIds": [
+                  "s241-1",
+                  "s242-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "70bbd826-faf0-4ed0-962a-aec321f0dbb8",
+        "name": "Použitie náhody a algoritmy",
+        "subtopics": [
+          {
+            "id": "bf5d7b3c-2bb6-4580-83ff-228e36ecf2a1",
+            "name": "Náhodné a deterministické algoritmy",
+            "questions": [
+              {
+                "id": "567bd368-170b-450c-92fb-703567664e21",
+                "kind": "CHOICE",
+                "prompt": "Čo platí o deterministickom algoritme?",
+                "options": [
+                  "Vždy generuje rovnakú postupnosť krokov pre daný vstup",
+                  "Generuje náhodnú postupnosť krokov pri každom spustení",
+                  "Môže dávať nesprávne výsledky",
+                  "Výber jeho krokov závisí od náhody"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Vždy generuje rovnakú postupnosť krokov pre daný vstup",
+                "criteria": [],
+                "explanation": "Deterministický algoritmus je presne definovaný a nemení svoj postup pre daný vstup.",
+                "sourceIds": [
+                  "s244-1"
+                ]
+              },
+              {
+                "id": "c699c5a5-b35a-49e0-a010-e1034a1de049",
+                "kind": "CHOICE",
+                "prompt": "Ako sa správa randomizovaný algoritmus?",
+                "options": [
+                  "Pre jeden vstup môže mať rôzne priebehy výpočtu",
+                  "Vždy sa správa rovnako a predvídateľne",
+                  "Nikdy nerobí náhodné voľby",
+                  "Je rovnako deterministický ako klasický algoritmus"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Pre jeden vstup môže mať rôzne priebehy výpočtu",
+                "criteria": [],
+                "explanation": "Randomizované algoritmy využívajú náhodné voľby, čím sa ich správanie môže líšiť pri každom spustení.",
+                "sourceIds": [
+                  "s245-1"
+                ]
+              },
+              {
+                "id": "7706731a-6f28-49cf-a1ae-4103ce24304e",
+                "kind": "OPEN",
+                "prompt": "Uveďte príklad, kde sa môže v algoritmoch použiť náhodná voľba.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Napríklad pri randomizovanom QuickSort algoritme sa náhodná voľba používa na výber pivotného prvku v niektorých bodoch výpočtu.",
+                "criteria": [
+                  "Uvádza randomizovaný QuickSort ako príklad",
+                  "Vysvetľuje použitie náhodnej voľby v konkrétnom bode algoritmu"
+                ],
+                "explanation": "Randomizovaný QuickSort je známy príklad algoritmu s náhodnými voľbami počas spracovania údajov.",
+                "sourceIds": [
+                  "s247-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c92bd71c-bc66-4cce-944a-396ff5f0107e",
+        "name": "Typy randomizovaných algoritmov",
+        "subtopics": [
+          {
+            "id": "0c9632a6-6df2-4f3d-9446-4c2db1acdddd",
+            "name": "Las Vegas a Monte Carlo algoritmy",
+            "questions": [
+              {
+                "id": "86c2d326-80ee-4936-9962-942bd39be16c",
+                "kind": "CHOICE",
+                "prompt": "Čo charakterizuje Las Vegas algoritmy?",
+                "options": [
+                  "Vždy dajú správny výsledok",
+                  "Nikdy neskončia výpočtom",
+                  "Výsledok je vždy nesprávny",
+                  "Výsledok je náhodný a nevalidný"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Vždy dajú správny výsledok",
+                "criteria": [],
+                "explanation": "Las Vegas algoritmy garantujú správnosť výsledku, aj keď využívajú náhodné postupy počas výpočtu.",
+                "sourceIds": [
+                  "s250-1"
+                ]
+              },
+              {
+                "id": "8a85c1d3-b02b-42da-bb6a-5aee16e77313",
+                "kind": "CHOICE",
+                "prompt": "Čo je charakteristické pre Monte Carlo algoritmy?",
+                "options": [
+                  "Dávajú správny výsledok s danou pravdepodobnosťou",
+                  "Vždy sú presné a nezlyhávajú",
+                  "Nemajú náhodný komponent",
+                  "Sú vždy pomalšie ako Las Vegas algoritmy"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Dávajú správny výsledok s danou pravdepodobnosťou",
+                "criteria": [],
+                "explanation": "Monte Carlo algoritmy môžu zlyhať, ale s vysokou pravdepodobnosťou podajú správne výsledky.",
+                "sourceIds": [
+                  "s251-1"
+                ]
+              },
+              {
+                "id": "2d74dee5-e9da-4c56-830a-60d0a44a221a",
+                "kind": "OPEN",
+                "prompt": "Na základe číselných označení zdrojov vysvetlite rozdelenie randomizovaných algoritmov podľa typu chyby.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Randomizované algoritmy sa delia podľa typu chyby na Las Vegas algoritmy, ktoré vždy dajú správny výsledok, a Monte Carlo algoritmy, ktoré dajú správny výsledok len s určitou pravdepodobnosťou.",
+                "criteria": [
+                  "Vysvetľuje dve hlavné kategórie podľa typu chyby",
+                  "Uvádza základné vlastnosti každej kategórie"
+                ],
+                "explanation": "Podľa typu chyby sa randomizované algoritmy rozdeľujú na Las Vegas a Monte Carlo, ktoré sa líšia v garancii správnosti výsledku.",
+                "sourceIds": [
+                  "s249-1",
+                  "s250-1",
+                  "s251-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "091382b6-fe2a-4cda-a716-8ab04970282e",
+        "name": "Algoritmické konštrukcie a časová zložitosť",
+        "subtopics": [
+          {
+            "id": "5bd8c955-18d7-4289-9e5a-42458d480796",
+            "name": "Časová zložitosť cyklov",
+            "questions": [
+              {
+                "id": "21413f21-2d84-4559-aa2c-19e79ab117b0",
+                "kind": "CHOICE",
+                "prompt": "Ako sa vyjadruje časová zložitosť cyklu typu for (i od d po h) Pi;?",
+                "options": [
+                  "Súčtom zložítostí Tpodmienka(n) a všetkých TPi(n) pre každý prechod cyklu",
+                  "Maximom zložítostí for cyklu",
+                  "Priemerom zložítostí všetkých iterácií",
+                  "Minimom zložítostí jednotlivých príkazov"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Súčtom zložítostí Tpodmienka(n) a všetkých TPi(n) pre každý prechod cyklu",
+                "criteria": [],
+                "explanation": "Cyklus sa vykonáva viackrát a jeho čas je suma časov podmienky a príkazov pre každú iteráciu. (s32-1)",
+                "sourceIds": [
+                  "s32-1"
+                ]
+              },
+              {
+                "id": "3fa611ae-af1a-491c-8491-2b029a2170a9",
+                "kind": "CHOICE",
+                "prompt": "Čo vyjadruje funkcia k(v) v súvislosti s časovou zložitosťou?",
+                "options": [
+                  "Počet krokov, ktoré algoritmus vykoná pri spracovaní vstupu v",
+                  "Pamäť obsadenú algoritmom počas spracovania v",
+                  "Typ dátového vstupu v",
+                  "Počet podmienok splnených vo vstupe v"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Počet krokov, ktoré algoritmus vykoná pri spracovaní vstupu v",
+                "criteria": [],
+                "explanation": "k(v) je individuálny počet krokov pre daný vstup v, slúži na vyjadrenie časovej zložitosti. (s7-1)",
+                "sourceIds": [
+                  "s7-1"
+                ]
+              },
+              {
+                "id": "eb10ea70-5b17-4513-9ff8-57bf4c842199",
+                "kind": "OPEN",
+                "prompt": "Prečo pri určovaní časovej zložitosti algoritmov využívame funkciu T(n) = max{k(v); v je vstup veľkosti n}?",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Používame ju preto, že chceme určiť najhorší možný počet krokov, ktoré algoritmus vykoná pre všetky vstupy veľkosti n, aby sme dostali hornú hranicu časovej zložitosti a vedeli zhodnotiť výkon v najnepriaznivejšom prípade.",
+                "criteria": [
+                  "Zdôvodnenie výberu maxima pre všetky vstupy",
+                  "Vysvetlenie významu najhoršieho prípadu"
+                ],
+                "explanation": "Hodnota T(n) ako najväčšieho počtu krokov pre vstupy veľkosti n pomáha pochopiť maximálne nároky na čas a zabezpečiť, že algoritmus bude efektívny aj v najnáročnejších prípadoch. (s9-1)",
+                "sourceIds": [
+                  "s9-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "af889f38-9a03-41b6-9dd8-d6859c8b7903",
+        "name": "Výpočtové zložitosti triediacich algoritmov",
+        "subtopics": [
+          {
+            "id": "2722743f-b99d-44ff-a8bf-d0211bbb8419",
+            "name": "Časová a pamäťová zložitosť",
+            "questions": [
+              {
+                "id": "aa7e0131-fad8-474d-8439-887010098a9d",
+                "kind": "CHOICE",
+                "prompt": "Aká je časová výpočtová zložitosť Quicksortu v najhoršom prípade?",
+                "options": [
+                  "O(n²)",
+                  "O(n log n)",
+                  "O(log n)",
+                  "O(n)"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "O(n²)",
+                "criteria": [],
+                "explanation": "Najhorší prípad Quicksortu nastane pri nevhodnom výbere pivota ako minimum alebo maximum, čo vedie k O(n²) zložitosti.",
+                "sourceIds": [
+                  "s73-1",
+                  "s74-1"
+                ]
+              },
+              {
+                "id": "9ab8ba62-a14d-4e15-ac04-4191f1174a8f",
+                "kind": "CHOICE",
+                "prompt": "Aká je časová zložitosť Quicksortu v priemernom a najlepšom prípade?",
+                "options": [
+                  "O(n log n)",
+                  "O(n²)",
+                  "O(n)",
+                  "O(log n)"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "O(n log n)",
+                "criteria": [],
+                "explanation": "Ak pivot rozdelí pole približne na polovicu, Quicksort beží za O(n log n).",
+                "sourceIds": [
+                  "s75-1",
+                  "s76-1",
+                  "s77-1",
+                  "s78-1"
+                ]
+              },
+              {
+                "id": "7b12dc96-56ed-49b9-b30b-b9afeb163b21",
+                "kind": "OPEN",
+                "prompt": "Porovnajte pamäťovú zložitosť Quicksortu a Mergesortu a vysvetlite rozdiel.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Quicksort má pamäťovú zložitosť O(n + log n), keďže triedi na mieste a použije zásobník pre rekurziu. Mergesort vyžaduje pomocnú pamäť veľkosti O(2n) na zlúčenie a zásobník O(log n). Quicksort je teda pamäťovo efektívnejší.",
+                "criteria": [
+                  "Uvádza O(n + log n) pre Quicksort a O(2n + log n) pre Mergesort",
+                  "Vysvetlí, že Mergesort potrebuje pomocnú pamäť a Quicksort triedi na mieste"
+                ],
+                "explanation": "Mergesort potrebuje veľkú pomocnú pamäť na zlúčenie, Quicksort pracuje prevažne na mieste s menším zásobníkom.",
+                "sourceIds": [
+                  "s79-1",
+                  "s80-1",
+                  "s81-1",
+                  "s92-1",
+                  "s93-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4ecfbb33-9d37-48ba-8eca-4e7237340472",
+        "name": "Iné triediace algoritmy",
+        "subtopics": [
+          {
+            "id": "e2ef0f09-6855-41c9-be2c-249199ecf31f",
+            "name": "Triedenie výberom",
+            "questions": [
+              {
+                "id": "74b664c8-4c7c-4fc3-aeb0-d15cd06936d6",
+                "kind": "CHOICE",
+                "prompt": "Čo je hlavným znakom triedenia výberom?",
+                "options": [
+                  "Vyberá a vkladá najmenší prvok do správnej pozície",
+                  "Porovnáva a vymieňa len susedné prvky",
+                  "Rozdeľuje pole podľa pivota",
+                  "Zlúči dve utriedené polovice"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Vyberá a vkladá najmenší prvok do správnej pozície",
+                "criteria": [],
+                "explanation": "Triedenie výberom prechádza pole a postupne umiestňuje najmenší prvok na svoje miesto.",
+                "sourceIds": [
+                  "s96-1"
+                ]
+              },
+              {
+                "id": "314bab4e-adeb-4410-a562-93cba8052111",
+                "kind": "CHOICE",
+                "prompt": "Aká je časová zložitosť triedenia výberom?",
+                "options": [
+                  "O(n²)",
+                  "O(n log n)",
+                  "O(n)",
+                  "O(log n)"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "O(n²)",
+                "criteria": [],
+                "explanation": "Triedenie výberom hľadá najmenší prvok v každom kroku, čo vedie k O(n²) zložitosti.",
+                "sourceIds": [
+                  "s96-1"
+                ]
+              },
+              {
+                "id": "b7c9ba4e-5ab4-4e39-8a1f-2ece7dc33c01",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite princíp triedenia výberom a jeho základný postup.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Triedenie výberom postupne prechádza pole, v každom kroku nájde najmenší prvok z neotriedených a vymení ho s prvkom na začiatku neotriedeného segmentu, čím postupne zoraďuje celé pole.",
+                "criteria": [
+                  "Popíše vyhľadávanie najmenšieho prvku",
+                  "Vysvetlí výmenu pre umiestnenie do správnej pozície"
+                ],
+                "explanation": "Triedenie výberom systematicky vyberá a fixuje najmenší prvok v každej časti poľa.",
+                "sourceIds": [
+                  "s96-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "db5158c5-573f-46dd-91d9-8cbd1617a407",
+        "name": "Halda a haldové triedenie",
+        "subtopics": [
+          {
+            "id": "252b1484-4c07-4c9b-a4cd-2f7a6d4b96c6",
+            "name": "Vlastnosti a implementácia haldy",
+            "questions": [
+              {
+                "id": "363c1e77-bd86-4e55-a12b-e13e5bbe2382",
+                "kind": "CHOICE",
+                "prompt": "Čo platí pre tvar haldy ako binárneho stromu?",
+                "options": [
+                  "Listy sú na najviac dvoch spodných úrovniach, čo najviac vľavo",
+                  "Strom je úplne vyvážený s rovnakým počtom listov v každej úrovni",
+                  "Listy môžu byť rozložené nerovnomerne, bez poriadku",
+                  "Rodič je vždy menší ako jeho potomok"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Listy sú na najviac dvoch spodných úrovniach, čo najviac vľavo",
+                "criteria": [],
+                "explanation": "Halda ako binárny strom má tvar, kde listy sú umiestnené najviac v dvoch spodných úrovniach a tieto listy sú čo najviac vľavo, čo zabezpečuje kompaktný tvar stromu.",
+                "sourceIds": [
+                  "s104-1"
+                ]
+              },
+              {
+                "id": "ace801ad-a826-4c16-a5cd-74bf73e50d66",
+                "kind": "CHOICE",
+                "prompt": "V implementácii haldy v poli, ktorý vzťah platí medzi prvkom na indexe i a jeho potomkami?",
+                "options": [
+                  "a[i] je rodičom a[2i + 1] a a[2i + 2]",
+                  "a[i] je potomkom a[2i + 1] a a[2i + 2]",
+                  "a[i] je rodičom a[i / 2]",
+                  "a[i] je koreň stromu"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "a[i] je rodičom a[2i + 1] a a[2i + 2]",
+                "criteria": [],
+                "explanation": "V polorozložení haldy sú potomkovia prvku na indexe i uložený na indexoch 2i+1 a 2i+2, čo je kľúčová vlastnosť pri práci s haldou v poli.",
+                "sourceIds": [
+                  "s107-1"
+                ]
+              },
+              {
+                "id": "ffef8ea8-c342-4909-a7ac-3e25600fb6f2",
+                "kind": "OPEN",
+                "prompt": "Popíšte časovú náročnosť vytvorenia haldy pre pole s n prvkami a vysvetlite, prečo je takáto!",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Čas vytvorenia haldy je O(n log n) pre n prvkov, pretože pre každý prvok môžu byť potrebné operácie obnovenia haldy, ktoré trvajú O(log n), a to sa opakuje pre každý prvok alebo úroveň.",
+                "criteria": [
+                  "Uviesť, že časová zložitosť je O(n log n)",
+                  "Vysvetliť, že vytvorenie haldy vyžaduje obnovenie haldy (heapify) pre viaceré uzly, čo trvá O(log n)"
+                ],
+                "explanation": "Pri vytváraní haldy sa postupne upravuje poradie prvkov od spodných uzlov nahor pomocou heapify, čo má časovú zložitosť O(log n) na uzol, kumulatívne O(n log n).",
+                "sourceIds": [
+                  "s111-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "36cf92f2-2f76-41c2-b2ca-5345ad4a0596",
+        "name": "Metóda rozdeľuj a panuj",
+        "subtopics": [
+          {
+            "id": "7e2ff032-ee86-4a36-a386-c270668325f6",
+            "name": "Aplikácie a vlastnosti",
+            "questions": [
+              {
+                "id": "c2105220-8ded-4c7e-b4a8-972031d51ae2",
+                "kind": "CHOICE",
+                "prompt": "Ktorá fáza NIE JE súčasťou metódy rozdeľuj a panuj?",
+                "options": [
+                  "Divide (rozdeľuj)",
+                  "Solve (rieš)",
+                  "Sort (utried)",
+                  "Conquer (panuj)"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "Sort (utried)",
+                "criteria": [],
+                "explanation": "Metóda rozdeľuj a panuj má tri základné zložky: rozdelenie úlohy (divide), riešenie podúloh (solve) a spájanie výsledkov (conquer).",
+                "sourceIds": [
+                  "s120-1"
+                ]
+              },
+              {
+                "id": "088c7be6-b517-46b7-a71c-b5f3a3aa98d6",
+                "kind": "CHOICE",
+                "prompt": "Prečo sa triedenie metódou rozdeľuj a panuj považuje za efektívnejšie ako priame metódy?",
+                "options": [
+                  "Má zložitosť O(n log n) namiesto O(n^2)",
+                  "Zaberá menej pamäte",
+                  "Využíva náhodné rozdelenie dát",
+                  "Je vždy rýchlejšie v praxi"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Má zložitosť O(n log n) namiesto O(n^2)",
+                "criteria": [],
+                "explanation": "Algoritmy ako mergesort či quicksort využívajú rozdeľuj a panuj a majú zložitosť O(n log n), zatiaľ čo jednoduché metódy môžu mať O(n^2).",
+                "sourceIds": [
+                  "s118-1",
+                  "s138-1"
+                ]
+              },
+              {
+                "id": "41f4c260-eb1c-452f-a561-9a12e4c067e4",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite, ako metoda rozdeľuj a panuj pomáha nájsť druhé maximum v poli.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Metóda rozdeľuj a panuj rekurzívne nájde prvé a druhé maximum v prvej a druhej polovici poľa, potom vo fáze 'panuj' vyberie dve najväčšie hodnoty z týchto štyroch hodnôt dvoma porovnaniami.",
+                "criteria": [
+                  "Popísať postup rozdelenia poľa na polovice a nájdenia maxim",
+                  "Vysvetliť zjednodušenie množiny hodnôt na dve najväčšie pomocou porovnaní"
+                ],
+                "explanation": "Pri hľadaní druhého maxima sa metóda rozdeľuj a panuj rekurzívne rozdelí pole, nájde lokálne maxima a druhé maxima v podpoliach a tieto výsledky spojí, čo zníži počet porovnaní.",
+                "sourceIds": [
+                  "s129-1",
+                  "s130-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "9877ee62-a5e0-4577-bf01-985063506afe",
+        "name": "Výpočtová zložitosť a stratégie riešenia problémov",
+        "subtopics": [
+          {
+            "id": "efb6d82d-aadc-46fa-86ad-3349d82e1a0c",
+            "name": "Zložitosť problémov a algoritmov",
+            "questions": [
+              {
+                "id": "6ec22e31-8695-4fd0-a7fc-39bb8f091bfe",
+                "kind": "CHOICE",
+                "prompt": "Čo označuje časová výpočtová zložitosť problému TP(n)?",
+                "options": [
+                  "Minimum zložítosti všetkých algoritmov riešiacich problém",
+                  "Zložitosť najpomalšieho algoritmu",
+                  "Priemernú zložitosť všetkých algoritmov",
+                  "Maximálnu zložitosť niektorého algoritmu"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Minimum zložítosti všetkých algoritmov riešiacich problém",
+                "criteria": [],
+                "explanation": "TP(n) definuje najnižšiu možnú časovú zložitosť pre riešenie problému, takže žiadny algoritmus ho nemôže prekonať.",
+                "sourceIds": [
+                  "s116-1"
+                ]
+              },
+              {
+                "id": "090dbd8c-2e7b-4553-9d0f-31f162321ebe",
+                "kind": "CHOICE",
+                "prompt": "Aká je časová výpočtová zložitosť problému triedenia podľa zdroja?",
+                "options": [
+                  "O(n^2)",
+                  "O(n log n)",
+                  "O(log n)",
+                  "O(n)"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "O(n log n)",
+                "criteria": [],
+                "explanation": "Je dokázané, že základná hranica triedenia v porovnávaní prvkov je O(n log n).",
+                "sourceIds": [
+                  "s118-1"
+                ]
+              },
+              {
+                "id": "a9d78933-cc3d-4d9e-ab56-9c8f942cd036",
+                "kind": "OPEN",
+                "prompt": "Definujte základný rozdiel medzi výpočtovou zložitosťou problému a časovou zložitosťou konkrétneho algoritmu.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Výpočtová zložitosť problému je minimálna možná zložitosť zo všetkých algoritmov riešiacich daný problém, zatiaľ čo časová zložitosť algoritmu je reálny čas, ktorý tento konkrétny algoritmus potrebuje na riešenie problému dokonca daného rozsahu.",
+                "criteria": [
+                  "Uviesť, že časová zložitosť algoritmu je pre daný algoritmus a rozsah",
+                  "Definovať výpočtovú zložitosť problému ako minimum z množiny všetkých algoritmov"
+                ],
+                "explanation": "Problém môže mať rôzne algoritmy, no jeho výpočtová zložitosť je dolnou hranicou pre všetky algoritmy, zatiaľ čo zložitosť algoritmu určuje jeho výkon konkrétne.",
+                "sourceIds": [
+                  "s116-1",
+                  "s115-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "37d571ca-67f2-41b7-b34c-9191717e5497",
+        "name": "Násobenie matíc a pokročilé algoritmy",
+        "subtopics": [
+          {
+            "id": "366fb594-e395-414f-b657-1f1eee1201cd",
+            "name": "Násobenie matíc a Strassenov algoritmus",
+            "questions": [
+              {
+                "id": "d9eb4615-c022-4092-8294-13a27db3bf5f",
+                "kind": "CHOICE",
+                "prompt": "Aký je počet násobení pri štandardnom násobení dvoch n x n matíc?",
+                "options": [
+                  "n^2",
+                  "n^3",
+                  "n^4",
+                  "log n"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "n^3",
+                "criteria": [],
+                "explanation": "Každý prvok výslednej matice sa počíta pomocou súčtu násobení n prvkov, čo vedie k O(n^3) násobeniam.",
+                "sourceIds": [
+                  "s140-1"
+                ]
+              },
+              {
+                "id": "bb45f3bb-60f6-41ec-9c22-9deb1bba049b",
+                "kind": "CHOICE",
+                "prompt": "Čo je charakteristické pre Strassenov algoritmus oproti štandardnému násobeniu matíc?",
+                "options": [
+                  "Má rovnakú zložitosť O(n^3)",
+                  "Je pomalší pri veľkých maticiach",
+                  "Má lepšiu asymptotickú časovú zložitosť a je rýchlejší pre veľké matice",
+                  "Je určený len pre malé matice"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "Má lepšiu asymptotickú časovú zložitosť a je rýchlejší pre veľké matice",
+                "criteria": [],
+                "explanation": "Strassenov algoritmus znižuje počet potrebných násobení pomocou rozdelenia matíc a kombinuje výsledky, čo prispieva k lepšej asymptotickej výkonnosti.",
+                "sourceIds": [
+                  "s142-1",
+                  "s143-1"
+                ]
+              },
+              {
+                "id": "b1f1391a-88e6-4349-99da-a6cd4e5e9e46",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite, koľko sčítaní sa vykonáva pri štandardnom násobení matíc a aký je ich vzťah k počtu násobení.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Počet sčítaní pri štandardnom násobení matíc je približne n^2(n-1), teda je kvadraticko-kubický vzhľadom na veľkosť matíc a súvisí s počtom násobení, keďže každý súčet vyžaduje pridanie výsledkov násobení.",
+                "criteria": [
+                  "Uviesť počet sčítaní približne n^2(n-1)",
+                  "Vysvetliť vzťah medzi počtom sčítaní a násobení"
+                ],
+                "explanation": "Pre každý prvok výslednej matice sa vykoná n násobení a n-1 sčítaní, spolu vedúcich k výraznému počtu operácií.",
+                "sourceIds": [
+                  "s141-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d9c69a48-0e82-456f-b68b-6fc3d273aeb5",
+        "name": "Dynamické programovanie a jeho vlastnosti",
+        "subtopics": [
+          {
+            "id": "275da726-a5d6-45de-9ed0-2d494607fff8",
+            "name": "Závislosť podproblémov a memoizácia",
+            "questions": [
+              {
+                "id": "5ee8d558-d958-441d-bce8-a2d113c38daf",
+                "kind": "CHOICE",
+                "prompt": "Aký problém nastáva, ak sú podproblémy v dynamickom programovaní závislé?",
+                "options": [
+                  "Vedie to k veľkej časovej výkonnostnej zložitosti (ČVZ)",
+                  "Problém sa nerieši správne",
+                  "Riešenie je triviálne",
+                  "Nevznikajú závislosti medzi podproblémami"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Vedie to k veľkej časovej výkonnostnej zložitosti (ČVZ)",
+                "criteria": [],
+                "explanation": "Závislosť podproblémov znamená, že riešenia nemožno jednoducho rekurzívne prepočítať, čo zväčšuje časovú zložitosť.",
+                "sourceIds": [
+                  "s147-1"
+                ]
+              },
+              {
+                "id": "6aaf55b0-35e6-4eec-904a-f72f4ce31b1c",
+                "kind": "CHOICE",
+                "prompt": "Čo predstavuje memoizácia v dynamickom programovaní?",
+                "options": [
+                  "Uloženie už vypočítaných hodnôt do pamäte",
+                  "Opakované prepísanie výsledkov",
+                  "Ignorovanie závislostí medzi podproblémami",
+                  "Rekurzívne volanie všetkých podproblémov"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Uloženie už vypočítaných hodnôt do pamäte",
+                "criteria": [],
+                "explanation": "Memoizácia znižuje počet výpočtov tým, že používa už vyriešené hodnoty namiesto opakovania výpočtu.",
+                "sourceIds": [
+                  "s148-1",
+                  "s152-1",
+                  "s153-1"
+                ]
+              },
+              {
+                "id": "7bd76b40-3ee6-490b-aef0-894c6f640fe5",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite, prečo memoizácia pomáha znižovať časovú zložitosť rekurzívnych výpočtov v dynamickom programovaní.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Memoizácia ukladá výsledky už vyriešených podproblémov do tabuľky, takže ak sa rovnaký podproblém objaví znova, algoritmus nemusí riešiť ho znova, ale len použije uloženú hodnotu. Tým sa eliminuje opakované prepočítavanie a znižuje sa tak celková časová zložitosť.",
+                "criteria": [
+                  "Popis ukladania výsledkov do pamäte pre opätovné použitie",
+                  "Vysvetlenie zníženia počtu vykonaných výpočtov, čo vedie k lepšej časovej zložitosti"
+                ],
+                "explanation": "Memoizácia bráni opakovanému počítaniu rovnakých podproblémov, čo dramaticky zlepšuje efektivitu rekurzívnych riešení.",
+                "sourceIds": [
+                  "s148-1",
+                  "s152-1",
+                  "s153-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b9e5f97a-1779-4981-9862-3afcac05e84a",
+        "name": "Problémy a algoritmy pre výber a optimalizáciu",
+        "subtopics": [
+          {
+            "id": "2e67678e-2385-466a-950a-44775b7fa444",
+            "name": "Problém mincovky a jeho riešenie",
+            "questions": [
+              {
+                "id": "02b0a1b2-bda4-40d9-b5a5-68e8b00de748",
+                "kind": "CHOICE",
+                "prompt": "Čo vyjadruje n a k v probléme mincovky?",
+                "options": [
+                  "n je suma, k je počet mincí",
+                  "n je počet mincí, k je suma",
+                  "n je počet typov mincí, k je maximálna suma",
+                  "n a k sú konštanty nemajúce význam"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "n je suma, k je počet mincí",
+                "criteria": [],
+                "explanation": "V probléme mincovky je cieľom vytvoriť sumu n minimálnym počtom mincí k.",
+                "sourceIds": [
+                  "s165-1"
+                ]
+              },
+              {
+                "id": "72e6d197-dbe6-4331-8ccd-6a1ab19e8fba",
+                "kind": "CHOICE",
+                "prompt": "Aký je časová zložitosť (ČVZ) dynamického programovania pre problém mincovky?",
+                "options": [
+                  "O(n)",
+                  "O(kn)",
+                  "O(k)",
+                  "O(n^2)"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "O(kn)",
+                "criteria": [],
+                "explanation": "Každý stav možno vyriešiť v O(k) krokoch pre všetky hodnoty do n, čo vedie k O(k n).",
+                "sourceIds": [
+                  "s167-1"
+                ]
+              },
+              {
+                "id": "ddc4aa90-7fa4-46b5-b061-ff9344b96812",
+                "kind": "OPEN",
+                "prompt": "Popíšte rozdiel medzi pristupom backtrackingu a dynamického programovania pri riešení problému mincovky.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Backtracking prehľadáva všetky možné kombinácie mincí rekurzívne do hĺbky, čo môže mať veľmi vysokú časovú zložitosť. Dynamické programovanie využíva uložené výsledky menších problémov (memoizáciu/tabuľku), čím efektívne znižuje počet výpočtov a zlepšuje časovú náročnosť na O(k n).",
+                "criteria": [
+                  "Opis backtrackingu ako prehľadávania všetkých možností",
+                  "Vysvetlenie efektivity DP vďaka ukladaniu medzivýsledkov"
+                ],
+                "explanation": "Backtracking nie je efektívny pre tento problém kvôli vysokej exponenciálnej zložitosti, kým DP rieši problém polynomiálne.",
+                "sourceIds": [
+                  "s158-1",
+                  "s167-1",
+                  "s165-1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "34fb1979-a0b7-4ba2-9bab-2a19d5a834f8",
+            "name": "Problém batoha a jeho riešenie",
+            "questions": [
+              {
+                "id": "1071e2f1-bf5e-472b-a1ca-033c6d7677e3",
+                "kind": "CHOICE",
+                "prompt": "Čo vyjadruje n a Hmax v probléme batoha?",
+                "options": [
+                  "n je počet predmetov, Hmax je maximálna kapacita batoha",
+                  "n je maximálna kapacita, Hmax je počet predmetov",
+                  "n a Hmax sú premené bez významu",
+                  "n je počet hrán, Hmax je veľkosť tabuľky"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "n je počet predmetov, Hmax je maximálna kapacita batoha",
+                "criteria": [],
+                "explanation": "Tieto parametre určujú rozmer vstupného problému a kapacitu počas výpočtu v DP.",
+                "sourceIds": [
+                  "s169-1",
+                  "s171-1",
+                  "s175-1"
+                ]
+              },
+              {
+                "id": "340a1a60-1a5b-469e-999e-edc12dbf0ed0",
+                "kind": "CHOICE",
+                "prompt": "Aká je časová zložitosť dynamického programovania pre problém batoha?",
+                "options": [
+                  "O(n + Hmax)",
+                  "O(n Hmax)",
+                  "O(n^2)",
+                  "O(Hmax^2)"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "O(n Hmax)",
+                "criteria": [],
+                "explanation": "Pre každý predmet a každú možnú kapacitu sa vykoná výpočet, čo vedie k násobku.",
+                "sourceIds": [
+                  "s173-1"
+                ]
+              },
+              {
+                "id": "9161669d-47d3-46fb-9845-8f4d860c51cb",
+                "kind": "OPEN",
+                "prompt": "Stručne popíšte, ako sa využíva tabuľka v dynamickom programovaní pri riešení problému batoha.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "V tabuľke sa uchovávajú riešenia menších podproblémov, konkrétne najlepšie hodnoty pre kombinácie predmetov a rôzne hodnoty kapacity batoha. Postupne sa dopĺňajú riadky a stĺpce tabuľky pre nové predmety a kapacity, aby sa získal optimálny výsledok pre celý problém.",
+                "criteria": [
+                  "Popis ukladania medzi výsledkov pre konkrétne kapacity",
+                  "Vysvetlenie postupného výpočtu pre rastúce podproblémy"
+                ],
+                "explanation": "Tabuľka umožňuje efektívne zostavovanie riešenia veľkého problému z výsledkov menších podproblémov.",
+                "sourceIds": [
+                  "s171-1",
+                  "s175-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fdf6da94-10ef-4314-ba98-2ee95374138f",
+        "name": "Algoritmy pre optimálne konštrukcie a ich zložitosť",
+        "subtopics": [
+          {
+            "id": "3aa3cb9e-075a-4dc3-b2cb-1079d721b015",
+            "name": "Minimálna kostra grafu",
+            "questions": [
+              {
+                "id": "3a7fd3c0-3b38-4a0b-b370-4ac53719a143",
+                "kind": "CHOICE",
+                "prompt": "Čo je pojem minimálna kostra grafu?",
+                "options": [
+                  "Podgraf obsahujúci všetky vrcholy s minimálnou sumou hrán",
+                  "Podgraf s maximálnym počtom hrán",
+                  "Subgraf s najdlhšou cestou",
+                  "Podgraf obsahujúci len jeden vrchol"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Podgraf obsahujúci všetky vrcholy s minimálnou sumou hrán",
+                "criteria": [],
+                "explanation": "Cieľom minimálnej kostry je spojenie všetkých vrcholov s najnižšími možnými nákladmi na hrany.",
+                "sourceIds": [
+                  "s185-1"
+                ]
+              },
+              {
+                "id": "e3fcb86d-a286-4ef3-a293-be7a8520f087",
+                "kind": "CHOICE",
+                "prompt": "Aký je princíp Kruskalovho algoritmu pri hľadaní minimálnej kostry?",
+                "options": [
+                  "Pridáva hrany od najmenšej po najväčšiu hodnotu bez cyklov",
+                  "Vyhľadáva najlacnejšiu cestu rekurzívne",
+                  "Postupne odoberá najťažšie hrany",
+                  "Vyberá náhodné hrany, kým sa nespoja všetky vrcholy"
+                ],
+                "correctIndex": 0,
+                "modelAnswer": "Pridáva hrany od najmenšej po najväčšiu hodnotu bez cyklov",
+                "criteria": [],
+                "explanation": "Tento princip zabezpečuje, že výsledný strom je minimálny kostra bez cyklov.",
+                "sourceIds": [
+                  "s186-1",
+                  "s187-1"
+                ]
+              },
+              {
+                "id": "6d67a1e7-3c3b-47dc-adff-defc18827c30",
+                "kind": "OPEN",
+                "prompt": "Ako funguje Prímov algoritmus pre minimálnu kostru grafu?",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Prímov algoritmus začína v ľubovoľnom vrchole a postupne pripája najlacnejšie hrany vedúce k vrcholom, ktoré ešte nie sú v kostre, kým nezapojí všetky vrcholy do jednej kostry.",
+                "criteria": [
+                  "Opis začiatku v ľubovoľnom vrchole",
+                  "Vysvetlenie pridávania najlacnejších hrán vedúcich ku kostre"
+                ],
+                "explanation": "Prímov algoritmus konštruuje minimálnu kostru postupným rozširovaním zo zvoleného vrcholu.",
+                "sourceIds": [
+                  "s193-1",
+                  "s194-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e494c368-4b78-4dee-9460-15a888f9d710",
+        "name": "Triedy zložitosti problémov",
+        "subtopics": [
+          {
+            "id": "f44da6e3-2175-4c10-bc58-bbd7510ef74a",
+            "name": "Základy a charakteristiky tried P, NP a NPC",
+            "questions": [
+              {
+                "id": "7027375e-8e41-439a-a2f0-15e4f21084ab",
+                "kind": "CHOICE",
+                "prompt": "Čo definuje triedu P (PTIME)?",
+                "options": [
+                  "Problémy, ktoré riešime nedeterministicky v exponenciálnom čase",
+                  "Problémy riešené deterministickým algoritmom v polynomiálnom čase",
+                  "Problémy, ktoré sú NP-úplné",
+                  "Problémy nerozhodnuteľné algoritmicky"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Problémy riešené deterministickým algoritmom v polynomiálnom čase",
+                "criteria": [],
+                "explanation": "Trieda P označuje problémy riešiteľné efektívne deterministicky v polynomiálnom čase.",
+                "sourceIds": [
+                  "s208-1",
+                  "s209-1"
+                ]
+              },
+              {
+                "id": "8e00f941-8df7-4a7a-9f1e-6323337bfb24",
+                "kind": "CHOICE",
+                "prompt": "Čo charakterizuje NP (NPTIME) triedu problémov?",
+                "options": [
+                  "Problémy riešené deterministicky v lineárnom čase",
+                  "Problémy, ktoré sa dajú riešiť nedeterministickým algoritmom v polynomiálnom čase",
+                  "Problémy, ktoré sú vždy polynomiálne ťažké",
+                  "Problémy, ktoré majú vždy riešenie za konštantný čas"
+                ],
+                "correctIndex": 1,
+                "modelAnswer": "Problémy, ktoré sa dajú riešiť nedeterministickým algoritmom v polynomiálnom čase",
+                "criteria": [],
+                "explanation": "NP sú problémy, kde riešenie môžeme nájsť pomocou nedeterministického algoritmu efektívne v polynomiálnom čase.",
+                "sourceIds": [
+                  "s210-1",
+                  "s214-1",
+                  "s215-1"
+                ]
+              },
+              {
+                "id": "12fbfe88-8457-4126-833f-3bfb78f93954",
+                "kind": "OPEN",
+                "prompt": "Definujte NP-úplný (NPC) problém a jeho vlastnosti.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "NPC problémy sú problémy z triedy NP, ku ktorým sa dajú v polynomiálnom čase redukovať všetky ostatné problémy z NP, čo znamená, že sú najťažšie v NP triede.",
+                "criteria": [
+                  "Problém patrí do NP",
+                  "Každý iný NP problém sa dá naň redukovať polynomiálne"
+                ],
+                "explanation": "NPC sú problémy, ktoré reprezentujú najťažšie problémy v NP a ak by sa pre nich našiel polynomiálny algoritmus, platí to pre všetky NP problémy.",
+                "sourceIds": [
+                  "s211-1",
+                  "s212-1",
+                  "s213-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0c405c27-ee66-4b27-9ca3-5a6bde6a5bfb",
+        "name": "Ďalšie zaujímavé témy",
+        "subtopics": [
+          {
+            "id": "a12e1f0d-c5ea-4598-b4cb-f22282e06eaf",
+            "name": "Príklady problémov a algoritmická neriešiteľnosť",
+            "questions": [
+              {
+                "id": "a5d40fca-2416-4a16-99b2-2703bbf9d04f",
+                "kind": "CHOICE",
+                "prompt": "Ktorý problém je príkladom problému z triedy NPC?",
+                "options": [
+                  "Vynásobenie dvoch n-ciferných čísel",
+                  "Šachový kôň",
+                  "Splniteľnosť boolovskej formule v konjunktívnej normálovej forme",
+                  "Hanojské veže"
+                ],
+                "correctIndex": 2,
+                "modelAnswer": "Splniteľnosť boolovskej formule v konjunktívnej normálovej forme",
+                "criteria": [],
+                "explanation": "Tento problém je známy ako SAT problém a je klasickým príkladom NP-úplného problému.",
+                "sourceIds": [
+                  "s223-1",
+                  "s220-1"
+                ]
+              },
+              {
+                "id": "937433a0-4263-4351-99a6-f307037c257b",
+                "kind": "CHOICE",
+                "prompt": "Aký typ problému tvoria Hanojské veže podľa časovej zložitosti?",
+                "options": [
+                  "P",
+                  "NP",
+                  "NPC",
+                  "EXP"
+                ],
+                "correctIndex": 3,
+                "modelAnswer": "EXP",
+                "criteria": [],
+                "explanation": "Hanojské veže majú exponentiálny rast výpočtovej zložitosti vzhľadom na počet diskov.",
+                "sourceIds": [
+                  "s224-1",
+                  "s220-1"
+                ]
+              },
+              {
+                "id": "c61cdedc-39c5-4006-ab17-252b79b4ad27",
+                "kind": "OPEN",
+                "prompt": "Vysvetlite pojem algoritmicky neriešiteľný problém a uveďte jeho charakteristické vlastnosti.",
+                "options": [],
+                "correctIndex": -1,
+                "modelAnswer": "Algoritmicky neriešiteľný problém je taký problém, pre ktorý neexistuje algoritmus, ktorý by ho vedel vyriešiť v konečnom čase pre každý vstup. Charakteristické sú problémy, ktoré môžu viesť k nekonečným výpočtom alebo nerozhodnuteľnosti.",
+                "criteria": [
+                  "Neexistuje žiaden algoritmus riešiaci problém pre všetky vstupy",
+                  "Riešenie nemožno dosiahnuť v konečnom čase pre všetky vstupy"
+                ],
+                "explanation": "Niektoré problémy nemá možné vyriešiť algoritmicky, t.j. žiadny algoritmus ich nevyrieši vždy za konečný čas.",
+                "sourceIds": [
+                  "s225-1",
+                  "s226-1",
+                  "s228-1"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "mistakes": {
+    "c877e225-197d-464b-970e-8fb909048843": {
+      "answer": "Pre dostatočne veľké n existujú kladné konštanty c a m.",
+      "halfPoints": 1
+    },
+    "0cd08996-866b-4441-90d5-95b683ce573a": {
+      "answer": "Triedenú postupnosť môžeme uložiť do poľa.",
+      "halfPoints": 1
+    },
+    "ff75cbc7-61e2-4245-b1fe-e35827f8d7cc": {
+      "answer": "Pri pivote 5 presuniem dvojku a trojku pred pivot a sedmičku a deviatku zaň.",
+      "halfPoints": 1
+    },
+    "67a1597d-80df-434c-adcd-5fa1c4c36c56": {
+      "answer": "Už vypočítaný výsledok podproblému si uložím. Keď ho potrebujem znova, načítam ho z pamäte.",
+      "halfPoints": 1
+    },
+    "4bb44c08-41b6-42d6-8321-7ca6b2c47b98": {
+      "answer": "NP-úplný problém musí patriť do triedy NP.",
+      "halfPoints": 1
+    },
+    "41ce0d9b-dcfc-4f8a-a180-24cf428e1189": {
+      "answer": "Náhoda je nepredvídateľný jav.",
+      "halfPoints": 1
+    },
+    "b7c9ba4e-5ab4-4e39-8a1f-2ece7dc33c01": {
+      "answer": "V netriedenej časti poľa vždy nájdem najmenší prvok.",
+      "halfPoints": 1
+    },
+    "b1f1391a-88e6-4349-99da-a6cd4e5e9e46": {
+      "answer": "Pri násobení dvoch štvorcových matíc n × n treba n²(n − 1) sčítaní.",
+      "halfPoints": 1
+    },
+    "9161669d-47d3-46fb-9845-8f4d860c51cb": {
+      "answer": "Do tabuľky ukladám najvyššiu hodnotu, ktorú možno dosiahnuť pri každej kapacite batoha.",
+      "halfPoints": 1
+    },
+    "6d67a1e7-3c3b-47dc-adff-defc18827c30": {
+      "answer": "Algoritmus začne v ľubovoľnom vrchole grafu.",
+      "halfPoints": 1
+    },
+    "3c52923e-5a10-41af-8d3e-1e73498ebba5": {
+      "answer": "2",
+      "halfPoints": 0
+    },
+    "756f33af-3c80-4f1d-a0d1-a118d3613edd": {
+      "answer": "1",
+      "halfPoints": 0
+    },
+    "57f18da8-fbc9-4e06-bfe7-ee59af2b6c65": {
+      "answer": "0",
+      "halfPoints": 0
+    },
+    "1ff21642-60d8-4f83-b376-56b8f55bfe10": {
+      "answer": "1",
+      "halfPoints": 0
+    },
+    "bdbb3545-d924-42a6-b12b-ed9c0d9adf3f": {
+      "answer": "2",
+      "halfPoints": 0
+    },
+    "0cd6a57f-db0f-4cb0-9c7e-d9860320d5b2": {
+      "answer": "2",
+      "halfPoints": 0
+    },
+    "c699c5a5-b35a-49e0-a010-e1034a1de049": {
+      "answer": "1",
+      "halfPoints": 0
+    },
+    "aa7e0131-fad8-474d-8439-887010098a9d": {
+      "answer": "1",
+      "halfPoints": 0
+    },
+    "d9eb4615-c022-4092-8294-13a27db3bf5f": {
+      "answer": "2",
+      "halfPoints": 0
+    },
+    "3a7fd3c0-3b38-4a0b-b370-4ac53719a143": {
+      "answer": "1",
+      "halfPoints": 0
+    }
+  }
+}

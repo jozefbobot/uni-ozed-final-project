@@ -18,7 +18,9 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -30,6 +32,7 @@ import static sk.studybuddy.Domain.*;
 @Service
 class StudyService {
     private static final int QUESTIONS_TO_VERIFY = 3;
+    private static final int HISTORY_POINTS = 12;
     private static final MathContext SCORE_PRECISION = MathContext.DECIMAL128;
     private static final long FILE_LIMIT = 20L * 1024 * 1024;
     private static final org.slf4j.Logger LOG = LoggerFactory.getLogger(StudyService.class);
@@ -37,15 +40,19 @@ class StudyService {
     private final StudyStore store;
     private final DocumentReader reader;
     private final QuizGenerator generator;
+    private final ResultsPdf resultsPdf;
+    private final DemoData demo;
     private final AiClient ai;
     private final ThreadPoolTaskExecutor jobs;
     private final StudyBuddyApplication.Settings settings;
 
     StudyService(StudyStore store, DocumentReader reader, QuizGenerator generator, AiClient ai,
-                 ThreadPoolTaskExecutor jobs, StudyBuddyApplication.Settings settings) {
+                 ThreadPoolTaskExecutor jobs, StudyBuddyApplication.Settings settings, ResultsPdf resultsPdf, DemoData demo) {
         this.store = store;
         this.reader = reader;
         this.generator = generator;
+        this.resultsPdf = resultsPdf;
+        this.demo = demo;
         this.ai = ai;
         this.jobs = jobs;
         this.settings = settings;
@@ -53,7 +60,11 @@ class StudyService {
 
     @EventListener(ApplicationReadyEvent.class)
     void start() throws IOException {
-        if (settings.demoEnabled()) DemoData.seed(store);
+        store.cleanDeletedUploads();
+        if (settings.demoEnabled() && !store.demoSeeded()) {
+            demo.seed();
+            store.markDemoSeeded();
+        }
         for (String materialId : store.interruptedJobs()) enqueue(materialId);
     }
 
@@ -86,13 +97,15 @@ class StudyService {
         return scale;
     }
 
-    Folder saveFolder(String id, String name, String scaleId) {
+    Folder saveFolder(String id, String name, String scaleId, Integer coverageTarget) {
         Folder current = id == null ? null : folder(id);
         String title = required(name, 90, "Zadaj názov zložky.");
         String scale = (scaleId != null && !scaleId.isBlank()) ? scaleId
                 : current == null ? StudyStore.STANDARD : current.scaleId();
         if (!store.scaleExists(scale)) throw bad("Vyber existujúcu stupnicu.");
-        var saved = new Folder(current == null ? id() : current.id(), title, scale);
+        int defaultTarget = current == null ? DEFAULT_COVERAGE_TARGET : current.coverageTarget();
+        var saved = new Folder(current == null ? id() : current.id(), title, scale,
+                coverageTarget(coverageTarget, defaultTarget));
         if (current == null) store.insertFolder(saved);
         else store.updateFolder(saved);
         return saved;
@@ -105,9 +118,20 @@ class StudyService {
                 .toList());
     }
 
+    void deleteFolder(String id) {
+        store.deleteFolder(id);
+        store.cleanDeletedUploads();
+    }
+
+    void deleteMaterial(String id) {
+        store.deleteMaterial(id);
+        store.cleanDeletedUploads();
+    }
+
     MaterialDetail detail(String id) {
         Material material = material(id);
-        Map<String, Integer> points = material.content() == null ? Map.of() : store.latestPoints(id);
+        ProgressHistory history = progressHistory(material);
+        Map<String, Integer> points = history.latestPoints();
         var topics = new ArrayList<TopicView>();
         if (material.content() != null) {
             for (Topic topic : material.content().topics()) {
@@ -115,16 +139,18 @@ class StudyService {
                 for (Subtopic subtopic : topic.subtopics()) {
                     var sourceIds = subtopic.questions().stream().flatMap(question -> question.sourceIds().stream()).toList();
                     views.add(new SubtopicView(subtopic.id(), subtopic.name(), subtopic.questions().size(),
-                            subtopicProgress(subtopic, points), labels(material, sourceIds)));
+                            subtopicProgress(subtopic, points), labels(material, sourceIds),
+                            List.copyOf(history.subtopics().getOrDefault(subtopic.id(), List.of()))));
                 }
                 topics.add(new TopicView(topic.id(), topic.name(), aggregate(topic.subtopics(), points), views));
             }
         }
-        return new MaterialDetail(summary(material, points), folder(material.folderId()), topics);
+        return new MaterialDetail(summary(material, points), folder(material.folderId()), topics,
+                QuizCoverage.forMaterial(material));
     }
 
-    MaterialSummary upload(String folderId, MultipartFile file, boolean useImages) throws IOException {
-        folder(folderId);
+    MaterialSummary upload(String folderId, MultipartFile file, boolean useImages, Integer coverageTarget) throws IOException {
+        Folder folder = folder(folderId);
         if (file.isEmpty() || file.getSize() > FILE_LIMIT) {
             throw bad("Vyber neprázdny súbor s veľkosťou najviac 20 MB.");
         }
@@ -134,7 +160,8 @@ class StudyService {
         var type = MaterialType.fromName(filename);
         if (useImages && type != MaterialType.PDF) throw bad("Obrázkové spracovanie je dostupné pri PDF.");
         var material = new Material(id(), folderId, filename, type, MaterialState.QUEUED, file.getSize(),
-                System.currentTimeMillis(), false, useImages, null, null);
+                System.currentTimeMillis(), false, useImages, null, null,
+                coverageTarget(coverageTarget, folder.coverageTarget()));
         Path destination = store.file(material);
         try {
             file.transferTo(destination);
@@ -148,12 +175,24 @@ class StudyService {
     }
 
     MaterialSummary retry(String id) {
-        material(id);
-        if (!store.changeState(id, MaterialState.FAILED, MaterialState.QUEUED, null, null)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Spracovanie sa dá zopakovať pri neúspešnom podklade.");
+        Material current = material(id);
+        Coverage coverage = QuizCoverage.forMaterial(current);
+        boolean canExpand = current.state() == MaterialState.READY && !current.sample()
+                && coverage != null && !coverage.reachedTarget();
+        if ((current.state() != MaterialState.FAILED && !canExpand)
+                || !store.changeState(id, current.state(), MaterialState.QUEUED, null, current.content())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Spracovanie sa dá zopakovať po chybe alebo doplniť, kým podklad nedosiahne cieľ pokrytia.");
         }
         enqueue(id);
-        return summary(material(id), Map.of());
+        Material queued = material(id);
+        return summary(queued, queued.content() == null ? Map.of() : store.latestPoints(id));
+    }
+
+    private int coverageTarget(Integer target, int fallback) {
+        if (target == null) return fallback;
+        if (target < 1 || target > 100) throw bad("Cieľ pokrytia musí byť od 1 do 100 %.");
+        return target;
     }
 
     Material material(String id) {
@@ -166,6 +205,13 @@ class StudyService {
         return path;
     }
 
+    ResultsPdf.Export resultsPdf(Material material, MultipartFile layout) throws IOException {
+        if (material.state() != MaterialState.READY || material.content() == null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Na export PDF počkaj, kým bude podklad pripravený.");
+        }
+        return resultsPdf.create(material, store.latestPoints(material.id()), original(material), layout);
+    }
+
     Source source(String materialId, String sourceId) {
         return ready(materialId).content().sources().stream()
                 .filter(source -> source.id().equals(sourceId)).findFirst()
@@ -174,23 +220,80 @@ class StudyService {
 
     Quiz quiz(String materialId, String topicId, String subtopicId) {
         Material material = ready(materialId);
-        var questions = new ArrayList<QuizQuestion>();
+        var questions = quizQuestions(material, topicId, subtopicId, true);
+        if (questions.isEmpty()) throw missing("Pre vybranú tému sa nenašli otázky.");
         String title = material.fileName();
+        if (topicId != null) title = questions.getFirst().topic();
+        if (subtopicId != null) title = questions.getFirst().subtopic();
+        Collections.shuffle(questions);
+        return new Quiz(title, List.copyOf(questions));
+    }
+
+    List<ExamMaterial> examMaterials() {
+        boolean includeOpen = ai.status().configured();
+        return store.readyMaterials().stream()
+                .map(material -> new ExamMaterial(material.id(), material.folderId(), material.fileName(),
+                        material.type(), quizQuestions(material, null, null, includeOpen).size()))
+                .filter(material -> material.questionCount() > 0)
+                .toList();
+    }
+
+    List<ExamItem> examQuestions(List<String> materialIds, Integer questionCount) {
+        if (materialIds == null || materialIds.isEmpty()
+                || materialIds.stream().anyMatch(id -> id == null || id.isBlank())) {
+            throw bad("Vyber aspoň jeden podklad.");
+        }
+        var selected = new LinkedHashSet<>(materialIds);
+        if (questionCount == null || questionCount < selected.size()) {
+            throw bad("Vyber aspoň jednu otázku na každý podklad.");
+        }
+
+        boolean includeOpen = ai.status().configured();
+        var exam = new ArrayList<ExamPick>();
+        var remaining = new ArrayList<ExamPick>();
+        for (String id : selected) {
+            Material material = ready(id);
+            var questions = quizQuestions(material, null, null, includeOpen);
+            if (questions.isEmpty()) throw bad("Podklad " + material.fileName() + " nemá dostupné otázky na skúšku.");
+            Collections.shuffle(questions);
+            exam.add(new ExamPick(material, questions.getFirst()));
+            for (QuizQuestion question : questions.subList(1, questions.size())) {
+                remaining.add(new ExamPick(material, question));
+            }
+        }
+        int additional = questionCount - exam.size();
+        if (additional > remaining.size()) throw bad("Vo vybraných podkladoch nie je dosť dostupných otázok.");
+        Collections.shuffle(remaining);
+        exam.addAll(remaining.subList(0, additional));
+        Collections.shuffle(exam);
+        return exam.stream().map(this::snapshotExamItem).toList();
+    }
+
+    private ExamItem snapshotExamItem(ExamPick pick) {
+        Material material = pick.material();
+        QuizQuestion view = pick.question();
+        Question question = subtopics(material).stream().flatMap(subtopic -> subtopic.questions().stream())
+                .filter(item -> item.id().equals(view.id())).findFirst().orElseThrow();
+        return new ExamItem(new ExamQuestion(material.id(), material.fileName(), material.type(), view),
+                question, material.sample(), matchingSources(material.content().sources(), question));
+    }
+
+    private record ExamPick(Material material, QuizQuestion question) {}
+
+    private List<QuizQuestion> quizQuestions(Material material, String topicId, String subtopicId, boolean includeOpen) {
+        var questions = new ArrayList<QuizQuestion>();
         for (Topic topic : material.content().topics()) {
             if (topicId != null && !topic.id().equals(topicId)) continue;
-            if (topicId != null) title = topic.name();
             for (Subtopic subtopic : topic.subtopics()) {
                 if (subtopicId != null && !subtopic.id().equals(subtopicId)) continue;
-                if (subtopicId != null) title = subtopic.name();
                 for (Question question : subtopic.questions()) {
+                    if (question.kind() == QuestionKind.OPEN && !includeOpen && !material.sample()) continue;
                     questions.add(new QuizQuestion(question.id(), topic.name(), subtopic.name(),
                             question.kind(), question.prompt(), question.options()));
                 }
             }
         }
-        if (questions.isEmpty()) throw missing("Pre vybranú tému sa nenašli otázky.");
-        Collections.shuffle(questions);
-        return new Quiz(title, List.copyOf(questions));
+        return questions;
     }
 
     AnswerResult answer(String materialId, String questionId, String requestId, String answer) {
@@ -205,22 +308,10 @@ class StudyService {
         var existing = store.attempt(attemptId).orElse(null);
         if (existing == null) {
             long submittedAt = System.currentTimeMillis();
-            QuizGenerator.Grade grade;
-            if (question.kind() == QuestionKind.CHOICE) {
-                int selected = option(response, question.options().size());
-                grade = selected == question.correctIndex()
-                        ? new QuizGenerator.Grade(2, "Správna odpoveď.")
-                        : new QuizGenerator.Grade(0, "Pozri si správnu odpoveď a vysvetlenie.");
-            } else if (material.sample()) {
-                grade = DemoData.grade(question, response);
-            } else {
-                var sources = material.content().sources().stream()
-                        .filter(source -> question.sourceIds().contains(source.id())).toList();
-                grade = generator.grade(question, sources, response);
-            }
+            var grade = grade(question, material.sample(), material.content().sources(), response);
             store.saveAttempt(new Attempt(attemptId, materialId, questionId, response, grade.halfPoints(),
                     grade.feedback(), submittedAt));
-            existing = store.attempt(attemptId).orElseThrow();
+            existing = store.attempt(attemptId).orElseThrow(() -> missing("Podklad sa nenašiel."));
         }
         if (!existing.materialId().equals(materialId) || !existing.questionId().equals(questionId)
                 || !existing.answer().equals(response)) {
@@ -232,35 +323,58 @@ class StudyService {
                 aggregate(subtopics(material), points));
     }
 
+    String validateExamAnswer(Question question, String answer) {
+        if (answer == null || answer.isBlank()) return "";
+        String response = required(answer, 4_000, "Zadaj odpoveď.");
+        if (question.kind() == QuestionKind.CHOICE) option(response, question.options().size());
+        return response;
+    }
+
+    QuizGenerator.Grade grade(Question question, boolean sample, List<Source> sources, String response) {
+        if (question.kind() == QuestionKind.CHOICE) {
+            return option(response, question.options().size()) == question.correctIndex()
+                    ? new QuizGenerator.Grade(2, "Správna odpoveď.")
+                    : new QuizGenerator.Grade(0, "Pozri si správnu odpoveď a vysvetlenie.");
+        }
+        if (sample) return DemoData.grade(question, response);
+        return generator.grade(question, matchingSources(sources, question), response);
+    }
+
+    private List<Source> matchingSources(List<Source> sources, Question question) {
+        return sources.stream().filter(source -> question.sourceIds().contains(source.id())).toList();
+    }
+
     private void enqueue(String id) {
         try {
             jobs.execute(() -> process(id));
         } catch (TaskRejectedException e) {
-            store.changeState(id, MaterialState.QUEUED, MaterialState.FAILED,
-                    "Spracúva sa veľa podkladov. Skús spracovanie znova o chvíľu.", null);
+            store.material(id).ifPresent(material -> fail(material, MaterialState.QUEUED,
+                    "Spracúva sa veľa podkladov. Skús spracovanie znova o chvíľu."));
         }
     }
 
     private void process(String id) {
-        if (!store.changeState(id, MaterialState.QUEUED, MaterialState.PROCESSING, null, null)) return;
+        Material material = store.material(id).orElse(null);
+        if (material == null || !store.changeState(id, MaterialState.QUEUED, MaterialState.PROCESSING, null, material.content())) return;
         try {
-            Material material = material(id);
             Path file = original(material);
-            var sources = reader.read(file, material.type());
-            StudyContent result = generator.generate(material, sources, file);
-            store.changeState(id, MaterialState.PROCESSING, MaterialState.READY, null, result);
+            var sources = material.content() == null ? reader.read(file, material.type()) : material.content().sources();
+            var result = generator.generate(material, sources, file);
+            store.changeState(id, MaterialState.PROCESSING, MaterialState.READY, result.warning(), result.content());
         } catch (AiClient.Failure | IllegalArgumentException e) {
-            fail(id, e.getMessage());
+            fail(material, MaterialState.PROCESSING, e.getMessage());
         } catch (IOException e) {
-            fail(id, "Podklad sa nepodarilo prečítať. Skontroluj formát a či sa dá otvoriť bez hesla.");
+            fail(material, MaterialState.PROCESSING,
+                    "Podklad sa nepodarilo prečítať. Skontroluj formát a či sa dá otvoriť bez hesla.");
         } catch (RuntimeException e) {
             LOG.error("Spracovanie podkladu {} zlyhalo: {}", id, e.getClass().getSimpleName());
-            fail(id, "Spracovanie podkladu zlyhalo. Skús znova.");
+            fail(material, MaterialState.PROCESSING, "Spracovanie podkladu zlyhalo. Skús znova.");
         }
     }
 
-    private void fail(String id, String error) {
-        store.changeState(id, MaterialState.PROCESSING, MaterialState.FAILED, error, null);
+    private void fail(Material material, MaterialState before, String error) {
+        MaterialState after = material.content() == null ? MaterialState.FAILED : MaterialState.READY;
+        store.changeState(material.id(), before, after, error, material.content());
     }
 
     private Folder folder(String id) {
@@ -285,6 +399,33 @@ class StudyService {
         if (material.content() == null) return List.of();
         return material.content().topics().stream().flatMap(topic -> topic.subtopics().stream()).toList();
     }
+
+    private ProgressHistory progressHistory(Material material) {
+        var latest = new HashMap<String, Integer>();
+        var history = new HashMap<String, List<ScorePoint>>();
+        if (material.content() == null) return new ProgressHistory(latest, history);
+
+        var byQuestion = new HashMap<String, Subtopic>();
+        for (Subtopic subtopic : subtopics(material)) {
+            for (Question question : subtopic.questions()) byQuestion.put(question.id(), subtopic);
+        }
+        for (ScoredAttempt attempt : store.answerHistory(material.id())) {
+            Subtopic subtopic = byQuestion.get(attempt.questionId());
+            if (subtopic == null) continue;
+            latest.put(attempt.questionId(), attempt.halfPoints());
+            var series = history.computeIfAbsent(subtopic.id(), key -> new ArrayList<>());
+            var point = new ScorePoint(attempt.createdAt(), subtopicProgress(subtopic, latest).percent());
+            if (!series.isEmpty() && series.getLast().createdAt() == point.createdAt()) {
+                series.set(series.size() - 1, point);
+            } else {
+                series.add(point);
+                if (series.size() > HISTORY_POINTS) series.removeFirst();
+            }
+        }
+        return new ProgressHistory(latest, history);
+    }
+
+    private record ProgressHistory(Map<String, Integer> latestPoints, Map<String, List<ScorePoint>> subtopics) {}
 
     private Progress aggregate(List<Subtopic> subtopics, Map<String, Integer> points) {
         int answered = 0;

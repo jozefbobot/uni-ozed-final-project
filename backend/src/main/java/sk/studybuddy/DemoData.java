@@ -1,26 +1,37 @@
 package sk.studybuddy;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import static sk.studybuddy.Domain.*;
 
+@Component
 final class DemoData {
     static final String FOLDER_ID = "databazy";
     static final String MATERIAL_ID = "zaklady-relacnych-databaz";
+    static final String VZA_FOLDER_ID = "vza";
+    static final String VZA_MATERIAL_ID = "vza-podklad";
     private static final String FILE_NAME = "Základy relačných databáz.pdf";
+    private static final String VZA_FILE_NAME = "VZA.docx";
+    private static final String VZA_RESOURCES = "demo/vza/";
 
     private static final StudyContent CONTENT = new StudyContent(
             List.of(
@@ -80,29 +91,69 @@ final class DemoData {
                                             List.of("Názov je uložený raz v samostatnej tabuľke.", "Pri premenovaní stačí upraviť jeden záznam."),
                                             "Normalizácia tu odstraňuje duplicitné názvy a zjednoduší zmeny.", "s3-1")))))));
 
-    private DemoData() {}
+    private final StudyStore store;
+    private final ObjectMapper json;
 
-    static void seed(StudyStore store) throws IOException {
-        store.insertFolder(new Folder(FOLDER_ID, "Databázy", StudyStore.STANDARD));
-        store.insertFolder(new Folder("moje-podklady", "Moje podklady", StudyStore.STANDARD));
-        var existing = store.material(MATERIAL_ID).orElse(null);
+    DemoData(StudyStore store, ObjectMapper json) {
+        this.store = store;
+        this.json = json;
+    }
+
+    void seed() throws IOException {
+        seedDatabases();
+        seedVza();
+    }
+
+    private void seedDatabases() throws IOException {
+        store.insertFolder(new Folder(FOLDER_ID, "Databázy", StudyStore.FPVAI, DEFAULT_COVERAGE_TARGET));
         var draft = new Material(MATERIAL_ID, FOLDER_ID, FILE_NAME, MaterialType.PDF, MaterialState.READY,
-                0, System.currentTimeMillis(), true, false, null, CONTENT);
+                0, System.currentTimeMillis(), true, false, null, CONTENT, DEFAULT_COVERAGE_TARGET);
         Path file = store.file(draft);
-        if (!Files.isRegularFile(file)) writePdf(file);
-        if (existing == null) {
-            store.insertMaterial(new Material(MATERIAL_ID, FOLDER_ID, FILE_NAME, MaterialType.PDF, MaterialState.READY,
-                    Files.size(file), draft.createdAt(), true, false, null, CONTENT));
+        if (store.material(MATERIAL_ID).isEmpty() || !Files.isRegularFile(file)) writePdf(file);
+        store.insertMaterial(new Material(MATERIAL_ID, FOLDER_ID, FILE_NAME, MaterialType.PDF, MaterialState.READY,
+                Files.size(file), draft.createdAt(), true, false, null, CONTENT, DEFAULT_COVERAGE_TARGET));
+    }
+
+    private void seedVza() throws IOException {
+        VzaQuiz quiz;
+        try (InputStream input = vzaResource("quiz.json")) {
+            quiz = json.readValue(input, VzaQuiz.class);
         }
-        String[] questions = {"rel-1", "rel-2", "rel-3", "key-1", "key-2", "key-3", "norm-1", "norm-2", "norm-3"};
-        String[] answers = {"0", "1", "Riadok je jeden záznam.", "1", "2", "Cudzí kľúč je názov.",
-                "0", "0", "Fakulta je názov."};
-        int[] points = {2, 2, 1, 2, 2, 0, 0, 2, 0};
-        for (int i = 0; i < questions.length; i++) {
-            store.saveAttempt(new Attempt("sample-" + questions[i], MATERIAL_ID, questions[i], answers[i], points[i],
-                    "Ukážkový pokus", i + 1));
+        store.insertFolder(new Folder(VZA_FOLDER_ID, "VZA", StudyStore.FPVAI, DEFAULT_COVERAGE_TARGET));
+        long createdAt = System.currentTimeMillis();
+        var draft = new Material(VZA_MATERIAL_ID, VZA_FOLDER_ID, VZA_FILE_NAME, MaterialType.WORD, MaterialState.READY,
+                0, createdAt, false, false, null, quiz.content(), DEFAULT_COVERAGE_TARGET);
+        Path file = store.file(draft);
+        if (store.material(VZA_MATERIAL_ID).isEmpty() || !Files.isRegularFile(file)) {
+            try (InputStream input = vzaResource(VZA_FILE_NAME)) {
+                Files.copy(input, file, StandardCopyOption.REPLACE_EXISTING);
+            }
+        }
+        store.insertMaterial(new Material(VZA_MATERIAL_ID, VZA_FOLDER_ID, VZA_FILE_NAME, MaterialType.WORD, MaterialState.READY,
+                Files.size(file), createdAt, false, false, null, quiz.content(), DEFAULT_COVERAGE_TARGET));
+        var questions = quiz.content().topics().stream().flatMap(topic -> topic.subtopics().stream())
+                .flatMap(subtopic -> subtopic.questions().stream()).toList();
+        for (Question question : questions) {
+            VzaMistake mistake = quiz.mistakes().get(question.id());
+            String correct = question.kind() == QuestionKind.CHOICE
+                    ? Integer.toString(question.correctIndex()) : question.modelAnswer();
+            store.saveAttempt(new Attempt("sample-vza-" + question.id(), VZA_MATERIAL_ID, question.id(),
+                    mistake == null ? correct : mistake.answer(), mistake == null ? 2 : mistake.halfPoints(),
+                    "Ukážkový pokus", createdAt));
         }
     }
+
+    static InputStream exportLayout(Material material) throws IOException {
+        return VZA_MATERIAL_ID.equals(material.id()) ? vzaResource("layout.pdf") : null;
+    }
+
+    private static InputStream vzaResource(String name) throws IOException {
+        return new ClassPathResource(VZA_RESOURCES + name).getInputStream();
+    }
+
+    private record VzaQuiz(StudyContent content, Map<String, VzaMistake> mistakes) {}
+
+    private record VzaMistake(String answer, int halfPoints) {}
 
     static QuizGenerator.Grade grade(Question question, String studentAnswer) {
         String answer = ascii(studentAnswer).toLowerCase(Locale.ROOT);
